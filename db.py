@@ -26,6 +26,23 @@ class Skill(db.Model):
     jobs = db.relationship('JobPosting', secondary='job_skill', back_populates='skills')
 
 
+#Company table(Automatisch importierte Unternehmensdaten)
+class Company(db.model):
+    __tablename__ = 'company'
+    id = db.Coulmn(db.Integer, primary_key=True, index=True)
+    name  = db.Column(db.String, nullable=False)
+    description = db.Column(db.Text)
+    industry = db.Column(db.String)
+    location = db.Column(db.String)
+    size = db.Column(db.String)
+    founded_year = db.Coulmn(db.Integer)
+    website_url = db.Column(db.String)
+    career_email = db.Column(db.String)
+    last_synced_at = db.Column(db.Datetime)
+    jobs = db.relationship
+    skills = db.relationship
+
+
 #User 
 
 #Role
@@ -41,7 +58,6 @@ class Skill(db.Model):
 
 #JobSkill
 
-#Company(Automatisch importierte Unternehmensdaten)
 
 #Jobposting (Automatisch von der Website geholte Werkstudentenstellen)
 
