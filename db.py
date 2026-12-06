@@ -1,12 +1,22 @@
-#User (Login)
+#User 
 
-#Student profile (Profil der Studierenden)
+#Role
 
-#company (Automatisch importierte Unternehmensdaten)
+#StudyProgram
+
+#StudyprogramSkill
+
+#Skill
+
+#Userskill
+
+#CompanySkill
+
+#JobSkill
+
+#Company(Automatisch importierte Unternehmensdaten)
 
 #Jobposting (Automatisch von der Website geholte Werkstudentenstellen)
-
-#Tag (Schlagwörter)
 
 #Bookmark (Merklsite für intressante Unternehmen)
 
