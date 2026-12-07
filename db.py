@@ -50,7 +50,7 @@ class Company(db.Model):
 class JobPosting(db.Model):
     __tablename__ = 'job_posting'
     id = db.Column(db.Integer, primary_key=True, index=True)
-    company_id = db.Column(db.Integer, db.ForeignKey('company_id'), nullable=False)
+    company_id = db.Column(db.Integer, db.ForeignKey('company.id'), nullable=False)
     title = db.Column(db.String, index=True)
     description = db.Column(db.Text)
     work_model = db.Column(db.String) # Homeoffice, Hybrid, Vor Ort
@@ -71,19 +71,19 @@ class JobPosting(db.Model):
 study_program_skill = db.Table(
     'study_program_skill',
     db.Column('study_program_id', db.Integer, db.ForeignKey('study_progam.id'), primary_key=True),
-    db.Column('skill_id', db.Integer, db.ForeignKey('skill_id'), primary_key=True) 
+    db.Column('skill_id', db.Integer, db.ForeignKey('skill.id'), primary_key=True) 
 )
 
 company_skill = db.Table(
     'company_skill',
-    db.Column('company_id', db.Integer, db.ForeignKey('company_id'), primary_key=True),
-    db.Column('skill_id', db.Integer, db.ForeignKey('skill_id'), primary_key=True)
+    db.Column('company_id', db.Integer, db.ForeignKey('company.id'), primary_key=True),
+    db.Column('skill_id', db.Integer, db.ForeignKey('skill.id'), primary_key=True)
 )
 
 job_skill = db.Table(
     'job_skill',
-    db.Column('job_id', db.Integer, db.ForeignKey('job_id'), primary_key=True),
-    db.Column('skill_id', db.Integer, db.ForeignKey('skill_id'), primary_key=True)
+    db.Column('job_id', db.Integer, db.ForeignKey('job.id'), primary_key=True),
+    db.Column('skill_id', db.Integer, db.ForeignKey('skill.id'), primary_key=True)
 )
 
 
