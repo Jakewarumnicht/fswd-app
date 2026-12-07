@@ -1,5 +1,5 @@
 from flask import Flask, render_template
-from flask_bootstrap import Boostrap5
+from flask_bootstrap import Bootstrap5
 
 app = Flask(__name__)
 app.config.from_mapping(
@@ -9,5 +9,5 @@ app.config.from_mapping(
 
 from db import db, StudyProgram, Skill, Company, JobPosting
 
-boostrap = Boostrap5(app)
+bootstrap = Bootstrap5(app)
 
