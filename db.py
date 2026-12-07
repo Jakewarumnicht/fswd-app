@@ -60,6 +60,31 @@ class JobPosting(db.Model):
 
 
 
+# ==========================================
+# Join Table
+# ==========================================
+
+study_program_skill = db.Table(
+    'study_program_skill',
+    db.Column('study_program_id', db.Integer, db.ForeignKey('study_progam.id'), primary_key=True),
+    db.Column('skill_id', db.Integer, db.ForeignKey('skill_id'), primary_key=True) 
+)
+
+company_skill = db.Table(
+    'company_skill',
+    db.Column('company_id', db.Integer, db.ForeignKey('company_id'), primary_key=True),
+    db.Column('skill_id', db.Integer, db.ForeignKey('skill_id'), primary_key=True)
+)
+
+job_skill = db.Table(
+    'job_skill',
+    db.Column('job_id', db.Integer, db.ForeignKey('job_id'), primary_key=True),
+    db.Column('skill_id', db.Integer, db.ForeignKey('skill_id'), primary_key=True)
+)
+
+
+with app.app_context():
+    db.create_all()
 
 
 
