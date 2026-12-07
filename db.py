@@ -87,9 +87,12 @@ job_skill = db.Table(
 )
 
 
-with app.app_context():
-    db.create_all()
 
+@click.command('init-db')
+def init():
+    with app.app_context():
+        db.drop_all()
+        db.create_all()
+    click.echo('Database has been initialized.')
 
-
-
+app.cli.add_command(init)
