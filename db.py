@@ -1,6 +1,9 @@
 from datetime import datetime, timezone
+import click
 from flask_sqlalchemy import SQLAlchemy
 from app import app
+
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///uni2work.sqlite'
 
 db = SQLAlchemy()
 db.init_app(app)
@@ -20,7 +23,7 @@ class StudyProgram(db.Model):
 #Skill table
 class Skill(db.Model):
     __tablename__ = 'skill'
-    id = db.Coulmn(db.Integer, primary_key=True, index=True)
+    id = db.Column(db.Integer, primary_key=True, index=True)
     name = db.Column(db.String, nullable=False)
     study_program_id = db.relationship(StudyProgram, secondary='study_program_skill', back_populates='skills')
     companies = db.relationship('company', secondary='company_skill', back_populates='skills')
@@ -28,25 +31,25 @@ class Skill(db.Model):
 
 
 #Company table(Automatisch importierte Unternehmensdaten)
-class Company(db.model):
+class Company(db.Model):
     __tablename__ = 'company'
-    id = db.Coulmn(db.Integer, primary_key=True, index=True)
+    id = db.Column(db.Integer, primary_key=True, index=True)
     name  = db.Column(db.String, nullable=False)
     description = db.Column(db.Text)
     industry = db.Column(db.String)
     location = db.Column(db.String)
     size = db.Column(db.String)
-    founded_year = db.Coulmn(db.Integer)
+    founded_year = db.Column(db.Integer)
     website_url = db.Column(db.String)
     career_email = db.Column(db.String)
-    last_synced_at = db.Column(db.Datetime)
-    jobs = db.relationship
-    skills = db.relationship
+    last_synced_at = db.Column(db.DateTime)
+    jobs = db.relationship('JobPosting', back_populates='company')
+    skills = db.relationship(Skill, secondary='company_skill', back_populates='company')
 
 #JobPosting (Automatisch von der Website geholte Werkstudentenstellen)
 class JobPosting(db.Model):
     __tablename__ = 'job_posting'
-    id = db.Column(db.Integer, primarykey=True, index=True)
+    id = db.Column(db.Integer, primary_key=True, index=True)
     company_id = db.Column(db.Integer, db.ForeignKey('company_id'), nullable=False)
     title = db.Column(db.String, index=True)
     description = db.Column(db.Text)
