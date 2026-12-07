@@ -42,24 +42,25 @@ class Company(db.model):
     jobs = db.relationship
     skills = db.relationship
 
+#JobPosting (Automatisch von der Website geholte Werkstudentenstellen)
+class JobPosting(db.Model):
+    __tablename__ = 'job_posting'
+    id = db.Column(db.Integer, primarykey=True, index=True)
+    company_id = db.Column(db.Integer, db.ForeignKey('company_id'), nullable=False)
+    title = db.Column(db.String, index=True)
+    description = db.Column(db.Text)
+    work_model = db.Column(db.String) # Homeoffice, Hybrid, Vor Ort
+    hours_min = db.Column(db.Integer)
+    hours_max = db.Column(db.Integer)
+    min_Semester = db.Column(db.Integer)
+    apply_url = db.Column(db.String)
+    is_active = db.Column(db.Boolean, default=True, nullable=False)
+    company = db.relationship(Company, back_populates='jobs')
+    skills = db.relationship(Skill, secondary='job_skill', back_populates='jobs')
 
-#User 
-
-#Role
-
-
-#StudyprogramSkill
 
 
 
-#Userskill
-
-#CompanySkill
-
-#JobSkill
 
 
-#Jobposting (Automatisch von der Website geholte Werkstudentenstellen)
-
-#Bookmark (Merklsite für intressante Unternehmen)
 
