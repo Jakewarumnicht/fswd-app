@@ -70,7 +70,7 @@ class JobPosting(db.Model):
 
 study_program_skill = db.Table(
     'study_program_skill',
-    db.Column('study_program_id', db.Integer, db.ForeignKey('study_progam.id'), primary_key=True),
+    db.Column('study_program_id', db.Integer, db.ForeignKey('study_program.id'), primary_key=True),
     db.Column('skill_id', db.Integer, db.ForeignKey('skill.id'), primary_key=True) 
 )
 
@@ -82,7 +82,7 @@ company_skill = db.Table(
 
 job_skill = db.Table(
     'job_skill',
-    db.Column('job_id', db.Integer, db.ForeignKey('job.id'), primary_key=True),
+    db.Column('job_id', db.Integer, db.ForeignKey('job_posting.id'), primary_key=True),
     db.Column('skill_id', db.Integer, db.ForeignKey('skill.id'), primary_key=True)
 )
 
