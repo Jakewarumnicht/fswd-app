@@ -1,5 +1,5 @@
 
-# This fuction provides a list of skills that they can be compared for matching
+# This function provides a list of skills that they can be compared for matching
 
 def _extract_skill_names(skills):
     """
@@ -17,7 +17,7 @@ def _extract_skill_names(skills):
 
 
 
-# This fuciton provides calculation for matching
+# This funciton provides calculation for matching
 
 def calulate_match(student_skills, target_skills):
     """
@@ -59,3 +59,9 @@ def calulate_match(student_skills, target_skills):
         "machted_count": matched_count,
         "total_count": total_count,
     }
+
+
+def rank_companies(companies, student_skills, only_matching=False):
+    """
+    
+    """
