@@ -17,3 +17,36 @@ def _extract_skill_names(skills):
 
 
 
+# This fuciton provides calculation for matching
+
+def calulate_match(student_skills, target_skills):
+    """
+    Match-Score between Student-skills and expected skills from company or job
+
+    """
+    student_map = _extract_skill_names(student_skills)
+    target_map = _extract_skill_names(target_skills)
+
+    total_count = len(target_map)
+
+    # prevent not to divide by zero, if there is no matching 
+    if total_count == 0:
+        return{
+            "score": 0,
+            "matched_skills": [],
+            "missing_skills": [],
+            "machted_count": 0,
+            "total_count": 0,
+        }
+
+    # set intersection of skills 
+    machted_keys = set(student_map.keys()) & set(target_map.keys())
+    # set differece finds missing skills
+    matching_key = set(target_map.keys()) - set(student_map.keys())
+
+    # machted_keys only contains lowercase keys, need to be retrieved its original, with capitalization.
+    machted_skills = sorted(target_map[key] for key in matched_keys)
+    missing_skills = sorted(target_map[key] for key in missing_keys)
+
+    
+        
