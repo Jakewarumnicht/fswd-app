@@ -48,5 +48,14 @@ def calulate_match(student_skills, target_skills):
     machted_skills = sorted(target_map[key] for key in matched_keys)
     missing_skills = sorted(target_map[key] for key in missing_keys)
 
-    
-        
+    # match count and will be converted into a percentage (rounded)
+    matched_count = len(matched_skills)
+    score = round((machted_count / total_count) * 100)
+
+    return {
+        "score": score,
+        "matched_skills": machted_skills,
+        "missing_skills": missing_skills,
+        "machted_count": matched_count,
+        "total_count": total_count,
+    }
