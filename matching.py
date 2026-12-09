@@ -61,7 +61,41 @@ def calulate_match(student_skills, target_skills):
     }
 
 
+# sorting the companies by match score (hightest first)
 def rank_companies(companies, student_skills, only_matching=False):
     """
     
     """
+    ranked = []
+    # Calulate match percentage and skill for the company
+    for company in companies:
+        match = calulate_match(student_skills, company.skills)
+
+        # Skip companies with 0% overlap when the "only matching" filter is on
+        if only_matching and match["score"] == 0:
+            continue
+        # Count how many active working-student jobs the company currently offers
+        active_job_count = sum(1 for job in company.jobs if job.is_active)
+
+        # Bundle the company object with match data
+        ranked.append({
+            "company": company,
+            "match": match,
+            "active_jobs_count": active_jobs_count,
+        })
+
+        # Sort Using 3-Level priority tuple 
+        # 1. score: hightest percentage first
+        # 2. active_job_count: tie-breaker -> more open jobs will be ranked higher
+        # 3. company.name.lower(): alphabtical order
+        ranked.sort(
+            key=lambda item: (
+                -item["match"]["score"],
+                -item["active_jobs_count"],
+                item["company"].name.lower(),
+            )
+        )
+        return ranked
+
+    def rank_jobs(jobs, student_skills):
+        
