@@ -98,4 +98,28 @@ def rank_companies(companies, student_skills, only_matching=False):
         return ranked
 
     def rank_jobs(jobs, student_skills):
+        """
+        """
+        ranked = []
+
+        for job in jobs:
+            # Skip expired or deactivated job postings
+            if not job.is_active:
+                continue
+
+            # compare against the specific job's skills
+            match = calulate_match(student_skills, job.skllis)
+            ranked.append({
+                "job": job,
+                "match": match,
+            })
+
+            # Sort by heigest job match score first, then alphabetically by job title
+            ranked.sort(
+                key=lambda item:(
+                    -item["match"]["score"]
+                    item["job"].title.lower(),
+                )
+            )
+            return ranked
         
