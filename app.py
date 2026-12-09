@@ -1,13 +1,21 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, redirect, url_for, request, abort
 from flask_bootstrap import Bootstrap5
 
+# Initialze the Flask web application
 app = Flask(__name__)
+
+# Basic configuration
 app.config.from_mapping(
     SECRET_KEY='secret_key_just_for_dev_enviroment',
 
 )
 
+# Import db after creating app 
 from db import db, StudyProgram, Skill, Company, JobPosting
+from matching import calulate_match, rank_companies, rank_jobs
 
+# Activate Bootstrap-Flask helper macros for templates
 bootstrap = Bootstrap5(app)
+
+
 

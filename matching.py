@@ -122,4 +122,6 @@ def rank_companies(companies, student_skills, only_matching=False):
                 )
             )
             return ranked
+
+        
         
