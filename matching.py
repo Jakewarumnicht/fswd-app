@@ -117,7 +117,7 @@ def rank_companies(companies, student_skills, only_matching=False):
             # Sort by heigest job match score first, then alphabetically by job title
             ranked.sort(
                 key=lambda item:(
-                    -item["match"]["score"]
+                    -item["match"]["score"],
                     item["job"].title.lower(),
                 )
             )
