@@ -42,3 +42,18 @@ cursor.execute(
 
 connection.commit()
 connection.close()
+
+def get_bookmarks(user_id):
+  connection = get_connection()
+  cursor = connection.cursor()
+
+cursor.execute(
+  "SELECT * FROM Bookmark WHERE user_id = ?",
+  (user_id,)
+)
+
+bookmarks = cursor.fetchall()
+
+connection.close()
+
+return bookmarks
