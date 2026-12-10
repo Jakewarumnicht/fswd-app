@@ -69,3 +69,15 @@ cursor.execute(
 
 connection.commit()
 connection.close()
+
+def update_bookmark_status(bookmark_id, status):
+  connection = get_connection()
+  cursor = connection.cursor()
+
+cursor.execute(
+  "UPDATE Bookmark SET status = ? WHERE id = ?",
+  (status, bookmark_id)
+)
+
+connection.commit()
+connection.close()
