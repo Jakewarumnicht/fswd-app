@@ -4,6 +4,15 @@
 <div>
   <p>Stelle: {{ bookmark[2] }}</p>
   <p>Status: {{ bookmark[3] }}</p>
+  <form action="{{ url_for('change_status', bookmark_id=bookmark[0]) }}" method="POST">
+    <select name="status">
+      <option value="gemerkt">Gemerkt</option>
+      <option value="beworben">Beworben</option>
+      <option value="interview">Interview</option>
+      <option value="abgelehnt">Abgelehnt</option>
+    </select>
+    <button type="submit">Status ändern</button>
+  </form>
   <p>Notiz: {{ bookmark[4] }}</p>
   <form action="{{ url_for('remove_bookmark', bookmark_id=bookmark[0]) }}" method="POST">
     <button type="submit">Löschen</button>
