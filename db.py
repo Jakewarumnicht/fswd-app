@@ -30,3 +30,15 @@ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 
 connection.commit()
 connection.close()
+
+def add_bookmark(user_id, job_id):
+  connection = get_connection()
+  cursor = connection.cursor()
+
+cursor.execute(
+  "INSERT INTO Bookmark (user_id, job_id) VALUES (?, ?)",
+  (user_id, job_id)
+)
+
+connection.commit()
+connection.close()
