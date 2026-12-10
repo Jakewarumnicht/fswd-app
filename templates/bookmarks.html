@@ -5,6 +5,9 @@
   <p>Stelle: {{ bookmark[2] }}</p>
   <p>Status: {{ bookmark[3] }}</p>
   <p>Notiz: {{ bookmark[4] }}</p>
+  <form action="{{ url_for('remove_bookmark', bookmark_id=bookmark[0]) }}" method="POST">
+    <button type="submit">Löschen</button>
+  </form>
 </div>
 <hr>
 {% else %}
