@@ -56,7 +56,7 @@ class JobPosting(db.Model):
     work_model = db.Column(db.String) # Homeoffice, Hybrid, Vor Ort
     hours_min = db.Column(db.Integer)
     hours_max = db.Column(db.Integer)
-    min_Semester = db.Column(db.Integer)
+    min_semester = db.Column(db.Integer)
     apply_url = db.Column(db.String)
     is_active = db.Column(db.Boolean, default=True, nullable=False)
     company = db.relationship(Company, back_populates='jobs')
