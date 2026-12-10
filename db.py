@@ -1,3 +1,4 @@
+import sqlite3
 #User (Login)
 
 #Student profile (Profil der Studierenden)
@@ -8,5 +9,24 @@
 
 #Tag (Schlagwörter)
 
-#Bookmark (Merklsite für intressante Unternehmen)
+#Bookmark (Merkliste für interessante Stellen)
+def get_connection():
+  return sqlite3.connect("uni2work.db")
 
+def create_bookmark_table():
+  connection = get_connection()
+  cursor = connection.cursor()
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS Bookmark (
+id INTEGER PRIMARY KEY AUTOINCREMENT,
+user_id INTEGER NOT NULL,
+job_id INTEGER NOT NULL,
+status TEXT DEFAULT 'gemerkt',
+note TEXT,
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+)
+""")
+
+connection.commit()
+connection.close()
