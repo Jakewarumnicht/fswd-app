@@ -57,3 +57,15 @@ bookmarks = cursor.fetchall()
 connection.close()
 
 return bookmarks
+
+def delete_bookmark(bookmark_id):
+  connection = get_connection()
+  cursor = connection.cursor()
+
+cursor.execute(
+  "DELETE FROM Bookmark WHERE id = ?",
+  (bookmark_id,)
+)
+
+connection.commit()
+connection.close()
