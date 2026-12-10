@@ -1,0 +1,12 @@
+<h1>Meine Merkliste</h1>
+
+{% for bookmark in bookmarks %}
+<div>
+  <p>Stelle: {{ bookmark[2] }}</p>
+  <p>Status: {{ bookmark[3] }}</p>
+  <p>Notiz: {{ bookmark[4] }}</p>
+</div>
+<hr>
+{% else %}
+<p>Du hast noch keine Stellen gespeichert.</p>
+{% endfor %}
