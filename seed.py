@@ -29,6 +29,16 @@ def seed():
             website_url='https://www.datenwerk.example',
             career_email='karriere@datenwerk.example',
         ))
+        db.session.add(Company(
+            name='Kreativhafen GmbH',
+            description='Digitalagentur für Online-Marketing und Social Media',
+            industry='Marketing',
+            location='Berlin',
+            size='1-9',
+            founded_year=2020,
+            website_url='https://www.kreativhafen.example',
+            career_email='jobs@kreativhafen.example',
+        ))
         db.session.commit()
     click.echo('Testdaten angelegt.')
 
