@@ -25,7 +25,7 @@ class Skill(db.Model):
     __tablename__ = 'skill'
     id = db.Column(db.Integer, primary_key=True, index=True)
     name = db.Column(db.String, nullable=False)
-    study_program_id = db.relationship(StudyProgram, secondary='study_program_skill', back_populates='skills')
+    study_programs = db.relationship(StudyProgram, secondary='study_program_skill', back_populates='skills')
     companies = db.relationship('Company', secondary='company_skill', back_populates='skills')
     jobs = db.relationship('JobPosting', secondary='job_skill', back_populates='skills')
 
