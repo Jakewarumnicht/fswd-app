@@ -80,8 +80,6 @@ def update_bookmark_status(bookmark_id, status):
 
   connection.commit()
   connection.close()
-  connection.commit()
-  connection.close()
 
 def update_bookmark_note(bookmark_id, note):
     connection = get_connection()
