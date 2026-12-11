@@ -62,12 +62,12 @@ def delete_bookmark(bookmark_id):
     cursor = connection.cursor()
 
     cursor.execute(
-      "DELETE FROM Bookmark WHERE id = ?",
-      (bookmark_id,)
+        "DELETE FROM Bookmark WHERE id = ?",
+        (bookmark_id,)
     )
 
-  connection.commit()
-  connection.close()
+    connection.commit()
+    connection.close()
 
 def update_bookmark_status(bookmark_id, status):
     connection = get_connection()
