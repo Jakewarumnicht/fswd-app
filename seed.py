@@ -39,6 +39,16 @@ def seed():
             website_url='https://www.kreativhafen.example',
             career_email='jobs@kreativhafen.example',
         ))
+        db.session.add(Company(
+            name='FinTrust Solutions GmbH',
+            description='Software für Buchhaltung und Finanzplanung',
+            industry='Finanzen',
+            location='München',
+            size='50-249',
+            founded_year=2013,
+            website_url='https://www.fintrust.example',
+            career_email='jobs@fintrust.example',
+        ))
         db.session.commit()
     click.echo('Testdaten angelegt.')
 
