@@ -19,6 +19,16 @@ def seed():
             website_url='https://www.technova.example',
             career_email='jobs@technova.example',
         ))
+        db.session.add(Company(
+            name='Datenwerk AG',
+            description='Datenanalyse und Business Intelligence für den Handel',
+            industry='IT',
+            location='Hamburg',
+            size='250-999',
+            founded_year=2009,
+            website_url='https://www.datenwerk.example',
+            career_email='karriere@datenwerk.example',
+        ))
         db.session.commit()
     click.echo('Testdaten angelegt.')
 
