@@ -14,6 +14,10 @@
     <button type="submit">Status ändern</button>
   </form>
   <p>Notiz: {{ bookmark[4] }}</p>
+  <form action="{{ url_for('change_note', bookmark_id=bookmark[0]) }}" method="POST">
+    <input type="text" name="note" value="{{ bookmark[4] or ' ' }}">
+    <button type="submit">Notiz speichern</button>
+  </form>
   <form action="{{ url_for('remove_bookmark', bookmark_id=bookmark[0]) }}" method="POST">
     <button type="submit">Löschen</button>
   </form>
