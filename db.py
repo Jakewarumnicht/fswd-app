@@ -28,8 +28,8 @@ def create_bookmark_table():
     )
     """)
 
-  connection.commit()
-  connection.close()
+    connection.commit()
+    connection.close()
 
 def add_bookmark(user_id, job_id):
     connection = get_connection()
