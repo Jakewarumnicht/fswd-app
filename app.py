@@ -1,5 +1,5 @@
 from flask import Flask, render_template, redirect, url_for, request
-from db import create_bookmark_table, get_bookmarks, delete_bookmark, update_bookmark_status
+from db import create_bookmark_table, get_bookmarks, delete_bookmark, update_bookmark_status, update_bookmark_note
 
 app = Flask(__name__)
 create_bookmark_table()
@@ -23,4 +23,10 @@ def remove_bookmark(bookmark_id):
 def change_status(bookmark_id):
     status = request.form["status"]
     update_bookmark_status(bookmark_id, status)
+    return redirect(url_for("bookmarks"))
+
+@app.route("/bookmarks/note/<int:bookmark_id>", methods=["POST"])
+def change_note(bookmark_id):
+    note = request.form["note"]
+    update_bookmark_note(bookmark_id, note)
     return redirect(url_for("bookmarks"))
