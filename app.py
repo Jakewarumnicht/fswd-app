@@ -18,4 +18,5 @@ from matching import calculate_match, rank_companies, rank_jobs
 bootstrap = Bootstrap5(app)
 
 
-
+# Testdaten-Befehl (flask seed-db) laden
+import seed
