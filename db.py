@@ -90,5 +90,5 @@ def update_bookmark_note(bookmark_id, note):
       (note, bookmark_id)
     )
 
-  connection.commit()
-  connection.close()
+    connection.commit()
+    connection.close()
