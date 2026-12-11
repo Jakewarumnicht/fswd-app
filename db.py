@@ -70,14 +70,16 @@ def delete_bookmark(bookmark_id):
     connection.close()
 
 def update_bookmark_status(bookmark_id, status):
-    connection = get_connection()
-    cursor = connection.cursor()
+  connection = get_connection()
+  cursor = connection.cursor()
 
-    cursor.execute(
-      "UPDATE Bookmark SET status = ? WHERE id = ?",
-      (status, bookmark_id)
-    )
+  cursor.execute(
+    "UPDATE Bookmark SET status = ? WHERE id = ?",
+    (status, bookmark_id)
+  )
 
+  connection.commit()
+  connection.close()
   connection.commit()
   connection.close()
 
