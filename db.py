@@ -1,7 +1,8 @@
 from datetime import datetime, timezone
 import click
 from flask_sqlalchemy import SQLAlchemy
-from app import app
+from flask_login import UserMixin          #Login-Funktionen für User
+from app import app   
 
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///uni2work.sqlite'
 
