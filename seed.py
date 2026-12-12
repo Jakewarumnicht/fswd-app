@@ -20,6 +20,7 @@ def seed():
             founded_year=2016,
             website_url='https://www.technova.example',
             career_email='jobs@technova.example',
+            skills=[skills['Python'], skills['Java'], skills['SQL']],
         ))
         db.session.add(Company(
             name='Datenwerk AG',
@@ -30,6 +31,7 @@ def seed():
             founded_year=2009,
             website_url='https://www.datenwerk.example',
             career_email='karriere@datenwerk.example',
+            skills=[skills['Python'], skills['SQL'], skills['Excel']],
         ))
         db.session.add(Company(
             name='Kreativhafen GmbH',
@@ -40,6 +42,7 @@ def seed():
             founded_year=2020,
             website_url='https://www.kreativhafen.example',
             career_email='jobs@kreativhafen.example',
+            skills=[skills['Marketing'], skills['Excel']],
         ))
         db.session.add(Company(
             name='FinTrust Solutions GmbH',
@@ -50,6 +53,7 @@ def seed():
             founded_year=2013,
             website_url='https://www.fintrust.example',
             career_email='jobs@fintrust.example',
+            skills=[skills['Java'], skills['SQL'], skills['Excel']],
         ))
         db.session.commit()
     click.echo('Testdaten angelegt.')
