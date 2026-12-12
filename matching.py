@@ -3,7 +3,7 @@
 
 def _extract_skill_names(skills):
     """
-    ["Python", "SQL"]
+    Works with both SQLAlchemy Skill objekct (.name) and plain string like 11["Python", "SQL"]
 
     """
 
@@ -19,7 +19,7 @@ def _extract_skill_names(skills):
 
 # This funciton provides calculation for matching
 
-def calulate_match(student_skills, target_skills):
+def calculate_match(student_skills, target_skills):
     """
     Match-Score between Student-skills and expected skills from company or job
 
@@ -35,28 +35,28 @@ def calulate_match(student_skills, target_skills):
             "score": 0,
             "matched_skills": [],
             "missing_skills": [],
-            "machted_count": 0,
+            "matched_count": 0,
             "total_count": 0,
         }
 
     # set intersection of skills 
-    machted_keys = set(student_map.keys()) & set(target_map.keys())
-    # set differece finds missing skills
-    matching_key = set(target_map.keys()) - set(student_map.keys())
+    matched_keys = set(student_map.keys()) & set(target_map.keys())
+    # set difference finds missing skills
+    missing_keys = set(target_map.keys()) - set(student_map.keys())
 
-    # machted_keys only contains lowercase keys, need to be retrieved its original, with capitalization.
-    machted_skills = sorted(target_map[key] for key in matched_keys)
+    # matched_keys only contains lowercase keys, so rewirte original captalization
+    matched_skills = sorted(target_map[key] for key in matched_keys)
     missing_skills = sorted(target_map[key] for key in missing_keys)
 
-    # match count and will be converted into a percentage (rounded)
+    # count matches and covert into a rounded percentage
     matched_count = len(matched_skills)
-    score = round((machted_count / total_count) * 100)
+    score = round((matched_count / total_count) * 100)
 
     return {
         "score": score,
-        "matched_skills": machted_skills,
+        "matched_skills": matched_skills,
         "missing_skills": missing_skills,
-        "machted_count": matched_count,
+        "matched_count": matched_count,
         "total_count": total_count,
     }
 
@@ -64,18 +64,18 @@ def calulate_match(student_skills, target_skills):
 # sorting the companies by match score (hightest first)
 def rank_companies(companies, student_skills, only_matching=False):
     """
-    
+    Score, optionally filter, and rank companies for the discovery page.
     """
     ranked = []
-    # Calulate match percentage and skill for the company
+    # Calculate match percentage and skill for the company
     for company in companies:
-        match = calulate_match(student_skills, company.skills)
+        match = calculate_match(student_skills, company.skills)
 
         # Skip companies with 0% overlap when the "only matching" filter is on
         if only_matching and match["score"] == 0:
             continue
         # Count how many active working-student jobs the company currently offers
-        active_job_count = sum(1 for job in company.jobs if job.is_active)
+        active_jobs_count = sum(1 for job in company.jobs if job.is_active)
 
         # Bundle the company object with match data
         ranked.append({
@@ -88,40 +88,41 @@ def rank_companies(companies, student_skills, only_matching=False):
         # 1. score: hightest percentage first
         # 2. active_job_count: tie-breaker -> more open jobs will be ranked higher
         # 3. company.name.lower(): alphabtical order
-        ranked.sort(
-            key=lambda item: (
-                -item["match"]["score"],
-                -item["active_jobs_count"],
-                item["company"].name.lower(),
+    ranked.sort(
+         key=lambda item: (
+             -item["match"]["score"],
+             -item["active_jobs_count"],
+             item["company"].name.lower(),
             )
         )
-        return ranked
+    return ranked
 
-    def rank_jobs(jobs, student_skills):
-        """
-        """
-        ranked = []
+def rank_jobs(jobs, student_skills):
+     """
+      Score and rank active job posting for a company detail page.
+     """
+     ranked = []
 
-        for job in jobs:
-            # Skip expired or deactivated job postings
-            if not job.is_active:
-                continue
+     for job in jobs:
+         # Skip expired or deactivated job postings
+        if not job.is_active:
+            continue
 
-            # compare against the specific job's skills
-            match = calulate_match(student_skills, job.skllis)
-            ranked.append({
-                "job": job,
-                "match": match,
-            })
+          # compare against the specific job's skills
+        match = calculate_match(student_skills, job.skills)
+        ranked.append({
+        "job": job,
+        "match": match,
+        })
 
-            # Sort by heigest job match score first, then alphabetically by job title
-            ranked.sort(
-                key=lambda item:(
-                    -item["match"]["score"],
-                    item["job"].title.lower(),
-                )
-            )
-            return ranked
+     # Sort by heigest job match score first, then alphabetically by job title
+     ranked.sort(
+    key=lambda item:(
+         -item["match"]["score"],
+         item["job"].title.lower(),
+             )
+         )
+     return ranked
 
         
-        
+1
