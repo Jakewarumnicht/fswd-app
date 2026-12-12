@@ -54,4 +54,37 @@ def discover():
     selected_work_model = request.args.get("work_model", "").strip()
     only_matching = request.args.get("only_matching") == "1"
 
+# Build a SQLAlchemy query and chain wehere filters only if selected
+stmt = db.select(Company)
+
+if search_query:
+    pattern = f"%{search_query}%"
+    stmt = stmt.where(
+        db.or_(
+            Company.name.ilike(pattern),
+            Company.description.ilike(pattern),
+        )
+    )
+    if selected_industry:
+        stmt = stmt.where(Company.industry == selected_industry)
+
+    if selected_location:
+        stmt = stmt.where(Company.location == selected_location)
+
+    if selected_size:
+        stmt = stmt.where(Company.size == selected_size)
+
+    if selected_work_model:
+        stmt = stmt.where(
+            Company.jobs.any(
+                db.and_(
+                    JobPosting.is_active.is_(True),
+                    JobPosting.work_model == selected_work_model,
+                )
+            )
+        )
+
+    # Excute the query and retrieve matching Company objects as a Python list
+    companies = db.session.execute(stmt).scalars().all()
+
     
