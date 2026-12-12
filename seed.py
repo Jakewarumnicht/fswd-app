@@ -56,6 +56,7 @@ def seed():
             website_url='https://www.fintrust.example',
             career_email='jobs@fintrust.example',
             skills=[skills['Java'], skills['SQL'], skills['Excel']],
+            jobs=[JobPosting(title='Werkstudent Java-Entwicklung', work_model='Homeoffice', hours_max=20, apply_url='https://www.fintrust.example/jobs')],
         ))
         db.session.commit()
     click.echo('Testdaten angelegt.')
