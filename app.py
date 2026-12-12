@@ -121,3 +121,27 @@ def discover():
         "only_matching": only_matching,
     },
 )
+
+# Company detail page. 
+@app.route("/companies/<int:company_id>")
+def company_detail(company_id):
+    # Fetch company primary key. Return 404 Not Found if ID does not exist
+    company = db.session.get(Company, company_id)
+    if company is None:
+        abort(404)
+
+    student_skills = _get_current_student_skills()
+
+    # Overall match score + matched/missing skills for the company
+    company_match = calculate_match(student_skills, company_skills)
+
+    # Individual match score for each active working-student position
+    ranked_jobs = ranked_jobs(company.jobs, student_skills)
+
+    return render_template(
+        "company_detail.html",
+        company=company,
+        company_match=company_match,
+        ranked_jobs=ranked_jobs,
+        student_skills=student_skills,
+    )
