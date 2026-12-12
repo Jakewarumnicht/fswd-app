@@ -13,6 +13,10 @@
       Größe: {{ company.size }} Mitarbeitende<br>
       Gegründet: {{ company.founded_year }}
     </p>
+    <h3 class="h6">Schlagwörter des Unternehmens</h3>
+    {% for skill in company.skills %}
+      <span class="badge rounded-pill text-bg-dark">{{ skill.name }}</span>
+    {% endfor %}
   </div>
 </div>
 {% endblock %}
