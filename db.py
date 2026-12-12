@@ -1,9 +1,9 @@
 from datetime import datetime, timezone
 import click
-from flask_sqlalchemy import SQLAlchemy
+from flask_sqlalchemy import SQLAlchemy   
 from flask_login import UserMixin          #Login-Funktionen für User
 from app import app   
-
+ 
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///uni2work.sqlite'
 
 db = SQLAlchemy()
@@ -63,7 +63,15 @@ class JobPosting(db.Model):
     company = db.relationship(Company, back_populates='jobs')
     skills = db.relationship(Skill, secondary='job_skill', back_populates='jobs')
 
+# ==========================================
+# Role, User (Authentifizierung)
+# ==========================================
 
+ # User roles (student) used for access control
+class Role(db.Model):
+    __tablename__ = 'role'
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String, nullable=False, unique=True)
 
 # ==========================================
 # Join Table
