@@ -24,3 +24,34 @@ import seed
 # Unternehmensseiten (Blueprint) anmelden
 from company import company_bp
 app.register_blueprint(company_bp)
+
+
+# This function helps to get the acitve student's skills.
+
+def _get_current_student_skills():
+    # Testing shortcut
+    query_skills = request.args.getlist("skill")
+    if query_skills:
+        return query_skills
+
+    # Default demo skills while atuthenfication is not yet integrated
+    return ["Python", "Datenanalyse", "Datenbanken"]
+
+# Redirect root URL to /entdecken
+@app.route("/")
+def index():
+    return redirect(url_for("discover"))
+
+
+# Discovery & search page: filters companies from SQLite and ranks them by match socre
+@app.route("/entdecken")
+def discover():
+    # Read optional Get filter parameters from the url
+    search_query = request.args.get("q", "").strip()
+    selected_industry = request.args.get("industry", "").strip()
+    selected_location = request.args.get("location", "").strip()
+    selected_size = request.args.get("size", "").strip()
+    selected_work_model = request.args.get("work_model", "").strip()
+    only_matching = request.args.get("only_matching") == "1"
+
+    
