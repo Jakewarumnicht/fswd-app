@@ -33,7 +33,7 @@ def seed():
             website_url='https://www.datenwerk.example',
             career_email='karriere@datenwerk.example',
             skills=[skills['Python'], skills['SQL'], skills['Excel']],
-            jobs=[JobPosting(title='Werkstudent Data Analytics', work_model='Vor Ort', hours_max=16, apply_url='https://www.datenwerk.example/jobs')],
+            jobs=[JobPosting(title='Werkstudent Data Analytics', work_model='Vor Ort', hours_max=16, apply_url='https://www.datenwerk.example/jobs', skills=[skills['Python'], skills['SQL'], skills['Excel']])],
         ))
         db.session.add(Company(
             name='Kreativhafen GmbH',
