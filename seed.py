@@ -6,8 +6,10 @@ from db import db, Skill, Company
 @click.command('seed-db')
 def seed():
     with app.app_context():
+        skills = {}
         for name in ['Python', 'Java', 'SQL', 'Marketing', 'Excel']:
-            db.session.add(Skill(name=name))
+            skills[name] = Skill(name=name)
+            db.session.add(skills[name])
         
         db.session.add(Company(
             name='TechNova GmbH',
