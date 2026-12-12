@@ -54,17 +54,18 @@ def discover():
     selected_work_model = request.args.get("work_model", "").strip()
     only_matching = request.args.get("only_matching") == "1"
 
-# Build a SQLAlchemy query and chain wehere filters only if selected
-stmt = db.select(Company)
+    # Build a SQLAlchemy query and chain wehere filters only if selected
+    stmt = db.select(Company)
 
-if search_query:
-    pattern = f"%{search_query}%"
-    stmt = stmt.where(
+    if search_query:
+        pattern = f"%{search_query}%"
+        stmt = stmt.where(
         db.or_(
             Company.name.ilike(pattern),
             Company.description.ilike(pattern),
         )
     )
+        
     if selected_industry:
         stmt = stmt.where(Company.industry == selected_industry)
 
@@ -87,4 +88,36 @@ if search_query:
     # Excute the query and retrieve matching Company objects as a Python list
     companies = db.session.execute(stmt).scalars().all()
 
-    
+
+    # Calculate match percentages and sort campanies using matching.py
+    student_skills = _get_current_student_skills()
+    ranked_companies = ranked_companies(
+        companies,
+        student_skills,
+        only_matching=only_matching,
+)
+
+    # Collect unique dropdown options from all companies in the database
+    all_companies = db.session.execute(db.select(Company)).scalars().all()
+    industries = sorted({c.industry for c in all_companies if c.industry})
+    locations = sorted({c.location for c in all_companies if c.location})
+    sizes = sorted({c.size for c in all_companies if c.size})
+    work_models = ["Homeoffice", "Hybrid", "Vor Ort"]
+
+    return render_template(
+    "entdecken.html",
+    ranked_companies=ranked_companies,
+    student_skills=student_skills,
+    industries=industries,
+    locations=locations,
+    sizes=sizes,
+    work_models=work_models,
+    filters={
+        "q": search_query,
+        "industry": selected_industry,
+        "location": selected_location,
+        "size": selected_size,
+        "work_model": selected_work_model,
+        "only_matching": only_matching,
+    },
+)
