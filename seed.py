@@ -1,6 +1,6 @@
 import click
 from app import app
-from db import db, Skill, Company
+from db import db, Skill, Company, JobPosting
 
 
 @click.command('seed-db')
@@ -21,6 +21,7 @@ def seed():
             website_url='https://www.technova.example',
             career_email='jobs@technova.example',
             skills=[skills['Python'], skills['Java'], skills['SQL']],
+            jobs=[JobPosting(title='Werstudent Softwareentwicklung', work_model='Hybrid', hours_max=20, apply_url='https://www.technova.example/jobs')],
         ))
         db.session.add(Company(
             name='Datenwerk AG',
