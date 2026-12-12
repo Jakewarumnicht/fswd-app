@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>{{ company.name }}</h1>
+
+<div class="card">
+  <div class="card-body">
+    <h2 class="h5">Fakten zum Unternehmen</h2>
+    <p>{{ company.description }}</p>
+    <p>
+      Branche: {{ company.industry }}<br>
+      Standort: {{ company.location }}<br>
+      Größe: {{ company.size }} Mitarbeitende<br>
+      Gegründet: {{ company.founded_year }}
+    </p>
+  </div>
+</div>
+{% endblock %}
