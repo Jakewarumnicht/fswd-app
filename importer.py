@@ -3,7 +3,7 @@ from datetime import datetime
 import requests
 import xml.etree.ElementTree as ET
 from app import app
-from db import db, Company, JobPosting
+from db import db, Company, JobPosting, Skill
 
 
 def fetch_jobs(slug):
@@ -38,10 +38,16 @@ def import_jobs(slug, name):
         for old_job in company.jobs:
             db.session.delete(old_job)
 
+        skills = db.session.scalars(db.select(Skill)).all()
+
         jobs = fetch_jobs(slug)
         for job in jobs:
             company.location = job['location']
-            company.jobs.append(JobPosting(title=job['title'], apply_url=job['apply_url']))
+            new_job = JobPosting(title=job['title'], apply_url=job['apply_url'])
+            company.jobs.append(new_job)
+            for skill in skills:
+                if skill.name.lower() in job['text'].lower():
+                    new_job.skills.append(skill)
 
         company.last_synced_at = datetime.now()
         db.session.commit()
