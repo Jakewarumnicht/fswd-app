@@ -20,7 +20,8 @@ class StudyProgram(db.Model):
     id = db.Column(db.Integer, primary_key=True, index=True)
     name = db.Column(db.String, nullable=False)
     skills = db.relationship('Skill', secondary='study_program_skill', back_populates='study_programs')
-
+    users = db.relationship('User', back_populates='study_program')
+    
 #Skill table
 class Skill(db.Model):
     __tablename__ = 'skill'
@@ -83,7 +84,9 @@ class User(UserMixin, db.Model):
     semester = db.Column(db.Integer)  # current semester of the student
     role_id = db.Column(db.Integer, db.ForeignKey('role.id'), nullable=False)
     role = db.relationship('Role', back_populates='users')
-
+    study_program_id = db.Column(db.Integer, db.ForeignKey('study_program.id'))
+    study_program = db.relationship('StudyProgram', back_populates='users')
+ 
 # ==========================================
 # Join Table
 # ==========================================
