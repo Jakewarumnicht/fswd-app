@@ -21,7 +21,7 @@ class StudyProgram(db.Model):
     name = db.Column(db.String, nullable=False)
     skills = db.relationship('Skill', secondary='study_program_skill', back_populates='study_programs')
     users = db.relationship('User', back_populates='study_program')
-    
+
 #Skill table
 class Skill(db.Model):
     __tablename__ = 'skill'
@@ -110,6 +110,13 @@ job_skill = db.Table(
 )
 
 
+
+# Skills a student selected in the profile (n:m between User and Skill)
+user_skill = db.Table(
+    'user_skill',
+    db.Column('user_id', db.Integer, db.ForeignKey('user.id'), primary_key=True),
+    db.Column('skill_id', db.Integer, db.ForeignKey('skill.id'), primary_key=True)
+)
 
 @click.command('init-db')
 def init():
