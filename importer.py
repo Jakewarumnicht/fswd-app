@@ -33,6 +33,9 @@ def import_jobs(slug, name):
             company = Company(name=name, website_url=f'https://{slug}.jobs.personio.de')
             db.session.add(company)
 
+        for old_job in company.jobs:
+            db.session.delete(old_job)
+
         jobs = fetch_jobs(slug)
         for job in jobs:
             company.location = job['location']
