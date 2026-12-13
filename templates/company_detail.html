@@ -34,4 +34,18 @@
     {% endfor %}
   </div>
 </div>
+
+<div class="card mt-4">
+  <div class="card-body">
+    <h2 class="h5">Kontakt</h2>
+    <p>
+      Karriere-Mail<br>
+      <a href="mailto:{{ company.career_email }}">{{ company.career_email }}</a>
+    </p>
+    <p>
+      Initiativbewerbung<br>
+      <a href="{{ company.website_url }}" target="_blank">{{ company.website_url }}</a>
+    </p>
+  </div>
+</div>
 {% endblock %}
