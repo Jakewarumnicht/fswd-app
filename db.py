@@ -78,7 +78,8 @@ class User(UserMixin, db.Model):
     __tablename__ = 'user'
     id = db.Column(db.Integer, primary_key=True)
     email = db.Column(db.String, nullable=False, unique=True)
-    password_hash = db.Column(db.String, nullable=False)
+    password_hash = db.Column(db.String, nullable=False)   
+    semester = db.Column(db.Integer)  # current semester of the student
 
 # ==========================================
 # Join Table
