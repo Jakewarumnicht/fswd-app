@@ -1,4 +1,4 @@
-from flask import Blueprint, jsonify
+from flask import Blueprint, jsonify, request
 from db import db, Company, JobPosting
 
 api_bp = Blueprint('api', __name__, url_prefix='/api')
@@ -18,7 +18,13 @@ def get_company(company_id):
 
 @api_bp.route('/jobs')
 def get_jobs():
-    jobs = db.session.scalars(db.select(JobPosting)).all()
+    query = db.select(JobPosting)
+
+    work_model = request.args.get('work_model')
+    if work_model:
+        query = query.where(JobPosting.work_model == work_model)
+
+    jobs = db.session.scalars(query).all()
     return jsonify([job.to_dict() for job in jobs])
 
 
