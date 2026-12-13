@@ -1,5 +1,8 @@
+import click
 import requests
 import xml.etree.ElementTree as ET
+from app import app
+from db import db, Company, JobPosting
 
 
 def fetch_jobs(slug):
@@ -17,3 +20,26 @@ def fetch_jobs(slug):
                 'apply_url': position.findtext('applyUrl'),
             })
     return jobs
+
+
+@click.command('import-jobs')
+@click.argument('slug')
+@click.argument('name')
+def import_jobs(slug, name):
+    with app.app_context():
+        query = db.select(Company).where(Company.name == name)
+        company = db.session.scalars(query).first()
+        if company is None:
+            company = Company(name=name, website_url=f'https://{slug}.jobs.personio.de')
+            db.session.add(company)
+
+        jobs = fetch_jobs(slug)
+        for job in jobs:
+            company.location = job['location']
+            company.jobs.append(JobPosting(title=job['title'], apply_url=job['apply_url']))
+
+        db.session.commit()
+    click.echo(f'{len(jobs)} Stellen von {name} importiert.')
+
+
+app.cli.add_command(import_jobs)

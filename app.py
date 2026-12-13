@@ -21,6 +21,9 @@ bootstrap = Bootstrap5(app)
 # Testdaten-Befehl (flask seed-db) laden
 import seed
 
+# Import echter Stellen (flask import-jobs) laden
+import importer
+
 # Unternehmensseiten (Blueprint) anmelden
 from company import company_bp
 app.register_blueprint(company_bp)
