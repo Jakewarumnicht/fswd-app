@@ -30,6 +30,7 @@ class Skill(db.Model):
     study_program_id = db.relationship(StudyProgram, secondary='study_program_skill', back_populates='skills')
     companies = db.relationship('company', secondary='company_skill', back_populates='skills')
     jobs = db.relationship('JobPosting', secondary='job_skill', back_populates='skills')
+    users = db.relationship('User', secondary='user_skill', back_populates='skills')
 
 
 #Company table(Automatisch importierte Unternehmensdaten)
@@ -86,6 +87,7 @@ class User(UserMixin, db.Model):
     role = db.relationship('Role', back_populates='users')
     study_program_id = db.Column(db.Integer, db.ForeignKey('study_program.id'))
     study_program = db.relationship('StudyProgram', back_populates='users')
+    skills = db.relationship('Skill', secondary='user_skill', back_populates='users')
  
 # ==========================================
 # Join Table
