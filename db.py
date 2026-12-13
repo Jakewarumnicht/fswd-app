@@ -72,6 +72,7 @@ class Role(db.Model):
     __tablename__ = 'role'
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String, nullable=False, unique=True)
+    users = db.relationship('User', back_populates='role')
 
 # Registered users of the platform UserMixin adds the login functions
 class User(UserMixin, db.Model):
@@ -80,6 +81,8 @@ class User(UserMixin, db.Model):
     email = db.Column(db.String, nullable=False, unique=True)
     password_hash = db.Column(db.String, nullable=False)   
     semester = db.Column(db.Integer)  # current semester of the student
+    role_id = db.Column(db.Integer, db.ForeignKey('role.id'), nullable=False)
+    role = db.relationship('Role', back_populates='users')
 
 # ==========================================
 # Join Table
