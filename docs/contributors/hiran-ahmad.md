@@ -42,7 +42,7 @@ Ich habe mich um den Bereich Unternehmen und Stellen von Uni2Work gekümmert. Ic
 
 Vorher: Die App wie in der README beschrieben installieren und die virtuelle Umgebung starten (`source venv/bin/activate`).
 
-1. Testdaten anlegen: `flask seed-db`
+1. Datenbank zurücksetzen, leere Tabellen erstellen und anschließend Testdaten einfügen: `flask init-db`, danach `flask seed-db`
 2. Echte Stellen importieren: `flask import-jobs ottonova ottonova`\
    Ausgabe z. B.: `1 Stellen von ottonova importiert.` Die Zahl kann sich ändern, weil es echte, aktuelle Stellen sind.
 3. App starten: `flask run`\
