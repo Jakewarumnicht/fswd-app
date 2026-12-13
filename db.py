@@ -46,6 +46,20 @@ class Company(db.Model):
     jobs = db.relationship('JobPosting', back_populates='company')
     skills = db.relationship(Skill, secondary='company_skill', back_populates='companies')
 
+    def to_dict(self):
+        return {
+            'id': self.id,
+            'name': self.name,
+            'description': self.description,
+            'industry': self.industry,
+            'location': self.location,
+            'size': self.size,
+            'founded_year': self.founded_year,
+            'website_url': self.website_url,
+            'career_email': self.career_email,
+            'skills': [skill.name for skill in self.skills],
+        }
+
 #JobPosting (Automatisch von der Website geholte Werkstudentenstellen)
 class JobPosting(db.Model):
     __tablename__ = 'job_posting'
