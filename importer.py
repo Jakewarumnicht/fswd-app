@@ -19,6 +19,7 @@ def fetch_jobs(slug):
                 'title': title,
                 'location': position.findtext('office'),
                 'apply_url': position.findtext('applyUrl'),
+                'text': ' '.join(position.itertext()),
             })
     return jobs
 
