@@ -45,7 +45,8 @@ Vorher: Die App wie in der README beschrieben installieren und die virtuelle Umg
 1. Testdaten anlegen: `flask seed-db`
 2. Echte Stellen importieren: `flask import-jobs ottonova ottonova`\
    Ausgabe z. B.: `1 Stellen von ottonova importiert.` Die Zahl kann sich ändern, weil es echte, aktuelle Stellen sind.
-3. App starten: `flask run`
+3. App starten: `flask run`\
+   Falls Port 5000 belegt ist (auf dem Mac oft durch AirPlay): `flask run --port 5001` und in den Links unten 5000 durch 5001 ersetzen.
 4. Alle Unternehmen als JSON ansehen: http://127.0.0.1:5000/api/companies\
    Dort steht ottonova mit seiner ID (nach `seed-db` ist das die 5).
 5. Profilseite öffnen: http://127.0.0.1:5000/companies/5\
