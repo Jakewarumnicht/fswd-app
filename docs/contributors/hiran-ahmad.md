@@ -38,6 +38,24 @@ Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-
 
 Ich habe mich um den Bereich Unternehmen und Stellen von Uni2Work gekümmert. Ich habe, damit die App mit echten Angeboten arbeitet und nicht nur mit Testdaten, einen Import gebaut mit dem Befehl flask import-jobs. Damit werden nämlich Stellen eines Unternehmens aus seinem öffentlichen Personiokarriereportal geladen. Es werden nur Werki Stellen übernommen. Bei einem erneuten Import werden die alten Stellen ersetzt, das hat die Funktion das nichts doppelt vorkommt. Aus den Stellentexten erkennt die App automatisch Schlagwörter wie Python oder SQL und speichert sie bei der Stelle und beim Unternehmen. Das ist wichtig, weil darauf das Matching mit den Studierenden aufbaut. Jedes Unternehmen hat eine eigene Profilseite mit Fakten, Schlagwörtern, offenen Stellen mit Link zur Bewerbung und Kontaktdaten. Zusätzlich gibt es eine REST-API, die Unternehmen und Stellen als JSON ausgibt. Die Stellen lassen sich dort nach Arbeitsmodell und Standort filtern.
 
+### Walkthrough
+
+Vorher: Die App wie in der README beschrieben installieren und die virtuelle Umgebung starten (`source venv/bin/activate`).
+
+1. Testdaten anlegen: `flask seed-db`
+2. Echte Stellen importieren: `flask import-jobs ottonova ottonova`\
+   Ausgabe z. B.: `1 Stellen von ottonova importiert.` Die Zahl kann sich ändern, weil es echte, aktuelle Stellen sind.
+3. App starten: `flask run`
+4. Alle Unternehmen als JSON ansehen: http://127.0.0.1:5000/api/companies\
+   Dort steht ottonova mit seiner ID (nach `seed-db` ist das die 5).
+5. Profilseite öffnen: http://127.0.0.1:5000/companies/5\
+   Zu sehen sind Fakten, die offene Werkstudentenstelle mit Link zur Bewerbung und der Kontakt.
+6. Stellen filtern. Es erscheinen nur Stellen mit diesem Standort bzw. Arbeitsmodell:
+   - http://127.0.0.1:5000/api/jobs?location=München
+   - http://127.0.0.1:5000/api/jobs?work_model=Hybrid
+7. Fehlerfall: http://127.0.0.1:5000/api/companies/99 liefert `{"error": "Nicht gefunden"}`.
+8. Den Import aus Schritt 2 noch einmal ausführen, in einem zweiten Terminal (dort vorher `source venv/bin/activate`): Die Stellen sind danach nicht doppelt da.
+
 | Activities | Proof, e.g., git commits | Sources used |
 | :-- | :-- | :-- |
 | [Design Challenge research] | [Research traces](../product-discovery/01-design-challenge.md#raw-materia) | See left |
