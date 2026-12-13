@@ -92,8 +92,8 @@ Vorher: Die App wie in der README beschrieben installieren und die virtuelle Umg
 
 ## Design Decisions that I led
 
-- [00: Title](../design-decisions/dd-00.md)
-- [01: How to access the database - SQL or SQLAlchemy](../design-decisions/dd-01.md)
+- [01: Woher kommen die Stellen?](../design-decision/01-datenquelle-stellen.md)
+- [02: Was passiert beim erneuten Import?](../design-decision/02-erneuter-import.md)
 
 ---
 
