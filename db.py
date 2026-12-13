@@ -3,6 +3,7 @@ import click
 from flask_sqlalchemy import SQLAlchemy   
 from flask_login import UserMixin          #Login-Funktionen für User
 from app import app   
+from werkzeug.security import generate_password_hash, check_password_hash
  
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///uni2work.sqlite'
 
@@ -88,6 +89,12 @@ class User(UserMixin, db.Model):
     study_program_id = db.Column(db.Integer, db.ForeignKey('study_program.id'))
     study_program = db.relationship('StudyProgram', back_populates='users')
     skills = db.relationship('Skill', secondary='user_skill', back_populates='users')
+    
+    def set_password(self, password):
+        # Saves only the hash, never the plain password
+        self.password_hash = generate_password_hash(password)
+
+
  
 # ==========================================
 # Join Table
