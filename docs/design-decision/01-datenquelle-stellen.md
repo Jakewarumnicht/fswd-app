@@ -21,9 +21,9 @@ Der Nachteil ist, dass nur Stellen von Unternehmen importiert werden können, di
 
 | Kriterium | Personio-XML | Greenhouse-JSON | Von Hand eintragen |
 |---|---|---|---|
-| Kostenlos, ohne Anmeldung | | | |
-| Maschinenlesbar | | | |
-| Enthält Werkstudentenstellen | | | |
-| Titel, Ort, Link, Stellentext | | | |
-| Passt zu „Firmen haben kein Konto“ | | | |
-| Nachweis | | | |
+| Kostenlos, ohne Anmeldung | Ja | Ja | Ja |
+| Maschinenlesbar | Ja, XML | Ja, JSON | Nein, keine Quelle |
+| Enthält Werkstudentenstellen | Ja, 1KOMMA5°: 21, ottonova: 1 | Nein, GitLab: 0 von 229 | Teilweise, nur ausgedachte Testdaten |
+| Titel, Ort, Link, Stellentext | Ja | Ja, Text nur mit ?content=true | Ja, alles selbst tippen |
+| Passt zu „Firmen haben kein Konto“ | Ja, automatisch | Ja, automatisch | Nein, Team müsste alles abtippen |
+| Nachweis | Commit 7ba17c0 | Branch dd-01-greenhouse, Commit 05d5aad | Testdaten in seed.py |
