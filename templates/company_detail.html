@@ -26,7 +26,11 @@
     {% for job in company.jobs %}
       <div class="border rounded p-3 mb-3">
         <h3 class="h6">{{ job.title }}</h3>
-        <p>bis {{ job.hours_max }} Std./Woche | {{ job.work_model }} | {{ company.location }}</p>
+        <p>
+          {% if job.hours_max %}bis {{ job.hours_max }} Std./Woche | {% endif %}
+          {% if job.work_model %}{{ job.work_model }} | {% endif %}
+          {{ company.location }}
+        </p>
         <a href="{{ job.apply_url }}" target="_blank">Zur Bewerbung auf der Website →</a>
       </div>
     {% else %}
