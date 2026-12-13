@@ -1,5 +1,6 @@
 from flask import Flask, render_template, redirect, url_for, request, abort
 from flask_bootstrap import Bootstrap5
+from flask_login import LoginManager
 
 # Initialze the Flask web application
 app = Flask(__name__)
@@ -17,5 +18,7 @@ from matching import calulate_match, rank_companies, rank_jobs
 # Activate Bootstrap-Flask helper macros for templates
 bootstrap = Bootstrap5(app)
 
-
+# Activate Flask-Login to manage logged-in users
+login_manager = LoginManager(app)
+login_manager.login_view = 'login'
 
