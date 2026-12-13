@@ -37,6 +37,7 @@ def import_jobs(slug, name):
 
         for old_job in company.jobs:
             db.session.delete(old_job)
+        company.skills.clear()
 
         skills = db.session.scalars(db.select(Skill)).all()
 
@@ -48,6 +49,8 @@ def import_jobs(slug, name):
             for skill in skills:
                 if skill.name.lower() in job['text'].lower():
                     new_job.skills.append(skill)
+                    if skill not in company.skills:
+                        company.skills.append(skill)
 
         company.last_synced_at = datetime.now()
         db.session.commit()
