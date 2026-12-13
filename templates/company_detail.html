@@ -6,12 +6,12 @@
 <div class="card">
   <div class="card-body">
     <h2 class="h5">Fakten zum Unternehmen</h2>
-    <p>{{ company.description }}</p>
+    <p>{{ company.description or 'Keine Beschreibung vorhanden.' }}</p>
     <p>
-      Branche: {{ company.industry }}<br>
-      Standort: {{ company.location }}<br>
-      Größe: {{ company.size }} Mitarbeitende<br>
-      Gegründet: {{ company.founded_year }}
+      Branche: {{ company.industry or 'keine Angabe' }}<br>
+      Standort: {{ company.location or 'keine Angabe' }}<br>
+      Mitarbeitende: {{ company.size or 'keine Angabe' }}<br>
+      Gegründet: {{ company.founded_year or 'keine Angabe' }}
     </p>
     <h3 class="h6">Schlagwörter des Unternehmens</h3>
     {% for skill in company.skills %}
