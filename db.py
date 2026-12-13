@@ -67,11 +67,18 @@ class JobPosting(db.Model):
 # Role, User (Authentifizierung)
 # ==========================================
 
- # User roles (student) used for access control
+ # User roles (z.b. student) used for access control
 class Role(db.Model):
     __tablename__ = 'role'
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String, nullable=False, unique=True)
+
+# Registered users of the platform UserMixin adds the login functions
+class User(UserMixin, db.Model):
+    __tablename__ = 'user'
+    id = db.Column(db.Integer, primary_key=True)
+    email = db.Column(db.String, nullable=False, unique=True)
+    password_hash = db.Column(db.String, nullable=False)
 
 # ==========================================
 # Join Table
