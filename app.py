@@ -24,3 +24,7 @@ import seed
 # Unternehmensseiten (Blueprint) anmelden
 from company import company_bp
 app.register_blueprint(company_bp)
+
+# REST-API (JSON) anmelden
+from api import api_bp
+app.register_blueprint(api_bp)

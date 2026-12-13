@@ -1,0 +1,10 @@
+from flask import Blueprint, jsonify
+from db import db, Company
+
+api_bp = Blueprint('api', __name__, url_prefix='/api')
+
+
+@api_bp.route('/companies')
+def get_companies():
+    companies = db.session.scalars(db.select(Company)).all()
+    return jsonify([company.to_dict() for company in companies])
