@@ -94,7 +94,9 @@ class User(UserMixin, db.Model):
         # Saves only the hash, never the plain password
         self.password_hash = generate_password_hash(password)
 
-
+    def check_password(self, password):
+        # Compares the entered password with the saved hash (True or False)
+        return check_password_hash(self.password_hash, password)
  
 # ==========================================
 # Join Table
