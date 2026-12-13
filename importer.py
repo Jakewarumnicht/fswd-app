@@ -1,4 +1,5 @@
 import click
+from datetime import datetime
 import requests
 import xml.etree.ElementTree as ET
 from app import app
@@ -41,6 +42,7 @@ def import_jobs(slug, name):
             company.location = job['location']
             company.jobs.append(JobPosting(title=job['title'], apply_url=job['apply_url']))
 
+        company.last_synced_at = datetime.now()
         db.session.commit()
     click.echo(f'{len(jobs)} Stellen von {name} importiert.')
 
