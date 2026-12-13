@@ -24,6 +24,25 @@ def fetch_jobs(slug):
     return jobs
 
 
+def fetch_jobs_greenhouse(board):
+    url = f'https://boards-api.greenhouse.io/v1/boards/{board}/jobs?content=true'
+    response = requests.get(url, timeout=10)
+    data = response.json()
+
+    jobs = []
+    for job in data['jobs']:
+        title = job['title']
+        if 'werkstudent' in title.lower() or 'working student' in title.lower():
+            jobs.append({
+                'title': title,
+                'location': job['location']['name'],
+                'apply_url': job['absolute_url'],
+                'text': title + ' ' + job['content'],
+            })
+    return jobs
+
+
+
 @click.command('import-jobs')
 @click.argument('slug')
 @click.argument('name')
