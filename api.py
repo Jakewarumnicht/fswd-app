@@ -14,3 +14,8 @@ def get_companies():
 def get_company(company_id):
     company = db.get_or_404(Company, company_id)
     return jsonify(company.to_dict())
+
+
+@api_bp.errorhandler(404)
+def not_found(error):
+    return jsonify({'error': 'Nicht gefunden'}), 404
