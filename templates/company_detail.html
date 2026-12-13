@@ -40,7 +40,11 @@
     <h2 class="h5">Kontakt</h2>
     <p>
       Karriere-Mail<br>
+      {% if company.career_email %}
       <a href="mailto:{{ company.career_email }}">{{ company.career_email }}</a>
+      {% else %}
+      keine Angabe
+      {% endif %}
     </p>
     <p>
       Initiativbewerbung<br>
