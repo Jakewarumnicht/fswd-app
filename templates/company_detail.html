@@ -29,6 +29,8 @@
         <p>bis {{ job.hours_max }} Std./Woche | {{ job.work_model }} | {{ company.location }}</p>
         <a href="{{ job.apply_url }}" target="_blank">Zur Bewerbung auf der Website →</a>
       </div>
+    {% else %}
+      <p class="text-primary fw-semibold">Aktuell keine Werkstudentenstelle ausgeschrieben</p>
     {% endfor %}
   </div>
 </div>
