@@ -23,6 +23,10 @@ def get_jobs():
     work_model = request.args.get('work_model')
     if work_model:
         query = query.where(JobPosting.work_model == work_model)
+            
+    location = request.args.get('location')
+    if location:
+        query = query.join(Company).where(Company.location == location)
 
     jobs = db.session.scalars(query).all()
     return jsonify([job.to_dict() for job in jobs])
