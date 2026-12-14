@@ -78,8 +78,10 @@ instead of sign-in.css #}
           </div>
         </div>
 
-    
-
-
+    {# Jinja2 length filter counts how many comapnies are in ranked_companies #}
+    <span class="text-muted small fw-semiblod">
+    {{ ranked_companies|length }} Unternehmen gefunden
+    </span>
+</div>
  
 
