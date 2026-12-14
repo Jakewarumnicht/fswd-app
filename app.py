@@ -118,6 +118,13 @@ def edit_profile():
         db.session.commit()
         return redirect(url_for('profile'))
 
+    
+    # Fills the form with the current values when the page is opened
+    if request.method == 'GET':
+        form.study_program.data = current_user.study_program_id
+        form.semester.data = current_user.semester
+        form.skills.data = [skill.id for skill in current_user.skills]
+
     return render_template('edit_profile.html', form=form)
        
 # Unternehmensseiten (Blueprint) anmelden
