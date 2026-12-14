@@ -25,10 +25,9 @@ instead of sign-in.css #}
 <div class="container-fluid">
   <div class="row">
 
-  {#  
-  Left navigation sidebar
-  
-  #}
+
+
+  {# ============ Left navigation sidebar ============ #}
 
   <aside class="col-12 col-md-3 col-lg-2 u2w-sidebar d-flex flex-column justify-content-between p-3">
       <div>
@@ -56,11 +55,10 @@ instead of sign-in.css #}
       </div>
     </aside>
  
- {#  Main content area #}
+ {# ============  Main content area ============ #}
 <main class="col-12 col-md-9 col-lg10 p-4 p-lg-5">
 
-
-    {# Page Header & Active Profile Skills #}
+    {# ------ Page Header & Active Profile Skills ------ #}
       <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-4">
         <div>
           <h1 class="h2 fw-bold mb-1">Entdecken</h1>
@@ -84,10 +82,23 @@ instead of sign-in.css #}
     </span>
 </div>
  
-{# Search & Filter Form: Uses get method, so all chosen filters apper in the URL query string 
-and can be read via request.args.get in app.py #}
- 
- 
+
+{# ------ Search & Filter Form: GET Request -> app.py discover ------ #}
+<form method="GET" action="{{ url_for('discover') }}" class="u2w-card p-4 mb-4 shadow-sm">
+ <div class="row g-3">
+          {# Free-text search box #}
+          <div class="col-12 col-lg-6">
+            <label for="q" class="form-label small fw-semibold text-muted">Unternehmen oder Schlagwort suchen</label>
+            <input
+              type="text"
+              id="q"
+              name="q"
+              class="form-control"
+              placeholder="z. B. TechSolutions, Cloud, Logistik..."
+              value="{{ filters.q }}"
+            >
+          </div> 
+
 {# Industry dropdown #}
 
 {# Location dropdown #}
@@ -95,4 +106,5 @@ and can be read via request.args.get in app.py #}
 {# Company size dropdown #}
 
 {# Work model dropdown #}
+
 
