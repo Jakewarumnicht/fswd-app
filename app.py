@@ -58,8 +58,14 @@ def register():
     form.study_program.choices = [(p.id, p.name) for p in db.session.execute(db.select(StudyProgram)).scalars()]
     form.skills.choices = [(s.id, s.name) for s in db.session.execute(db.select(Skill)).scalars()]
 
-    if form.validate_on_submit():
+    if form.validate_on_submit(): 
 
+        # Stops if the email is already registered
+        existing_user = db.session.execute(db.select(User).where(User.email == form.email.data)).scalar_one_or_none()
+        if existing_user:
+            form.email.errors.append('Diese E-Mail ist schon registriert.')
+            return render_template('register.html', form=form)
+        
         # Creates the new student with the data from the form
         student_role = db.session.execute(db.select(Role).where(Role.name == 'student')).scalar_one()
         user = User(email=form.email.data, semester=form.semester.data, study_program_id=form.study_program.data, role=student_role)
