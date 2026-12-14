@@ -107,19 +107,19 @@ class Role(db.Model):
     name = db.Column(db.String, nullable=False, unique=True)
     users = db.relationship('User', back_populates='role')
 
-# Registered users of the platform UserMixin adds the login functions
+# Registered users of the platform, UserMixin adds the login functions
 class User(UserMixin, db.Model):
     __tablename__ = 'user'
     id = db.Column(db.Integer, primary_key=True)
     email = db.Column(db.String, nullable=False, unique=True)
-    password_hash = db.Column(db.String, nullable=False)   
+    password_hash = db.Column(db.String, nullable=False)
     semester = db.Column(db.Integer)  # current semester of the student
     role_id = db.Column(db.Integer, db.ForeignKey('role.id'), nullable=False)
     role = db.relationship('Role', back_populates='users')
     study_program_id = db.Column(db.Integer, db.ForeignKey('study_program.id'))
     study_program = db.relationship('StudyProgram', back_populates='users')
     skills = db.relationship('Skill', secondary='user_skill', back_populates='users')
-    
+
     def set_password(self, password):
         # Saves only the hash, never the plain password
         self.password_hash = generate_password_hash(password)
@@ -127,6 +127,17 @@ class User(UserMixin, db.Model):
     def check_password(self, password):
         # Compares the entered password with the saved hash (True or False)
         return check_password_hash(self.password_hash, password)
+
+# Bookmark (Merkliste für interessante Stellen)
+class Bookmark(db.Model):
+    __tablename__ = 'bookmark'
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, nullable=False)
+    job_id = db.Column(db.Integer, db.ForeignKey('job_posting.id'), nullable=False)
+    status = db.Column(db.String, default='gemerkt')
+    note = db.Column(db.Text)
+    created_at = db.Column(db.DateTime, default=datetime.now)
  
 # ==========================================
 # Join Table

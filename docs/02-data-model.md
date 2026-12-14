@@ -14,30 +14,102 @@ You can use [Mermaid](https://mermaid.js.org/syntax/entityRelationshipDiagram.ht
 
 ```mermaid
 erDiagram
-    direction TB
+    Role {
+        int id PK
+        string name
+    }
 
-    User ||--o{ Listing : publishes
-    User ||--o{ Request : submits
-    Listing ||--o{ Request : receives
+    StudyProgram {
+        int id PK
+        string name
+    }
 
     User {
         int id PK
-        string email UK
+        string email
+        string password_hash
+        int semester
+        int role_id FK
+        int study_program_id FK
     }
 
-    Listing {
+    Skill {
         int id PK
-        int publisher_id FK
+        string name
+    }
+
+    StudyProgramSkill {
+        int study_program_id PK,FK
+        int skill_id PK,FK
+    }
+
+    Company {
+        int id PK
+        string name
+        text description
+        string industry
+        string location
+        string size
+        int founded_year
+        string website_url
+        string career_email
+        datetime last_synced_at
+    }
+
+    JobPosting {
+        int id PK
+        int company_id FK
         string title
         string description
+        string work_model
+        int hours_min
+        int hours_max
+        int min_semester
+        string apply_url
+        boolean is_active
     }
 
-    Request {
+    Bookmark {
         int id PK
-        int listing_id FK
-        int requester_id FK
-        string status
+        int user_id FK
+        int company_id FK
+        datetime created_at
     }
+
+    UserSkill {
+        int user_id PK,FK
+        int skill_id PK,FK
+    }
+
+    CompanySkill {
+        int company_id PK,FK
+        int skill_id PK,FK
+    }
+
+    JobSkill {
+        int job_id PK,FK
+        int skill_id PK,FK
+    }
+
+    Role ||--o{ User : "assigned_to"
+    StudyProgram ||--o{ User : "has"
+
+    StudyProgram ||--o{ StudyProgramSkill : "includes"
+    Skill ||--o{ StudyProgramSkill : "belongs_to"
+
+    Company ||--o{ JobPosting : "offers"
+
+    User ||--o{ Bookmark : "saves"
+    Company ||--o{ Bookmark : "bookmarked_in"
+
+    User ||--o{ UserSkill : "has"
+    Skill ||--o{ UserSkill : "assigned_to"
+
+    Company ||--o{ CompanySkill : "matches"
+    Skill ||--o{ CompanySkill : "linked_to"
+
+    JobPosting ||--o{ JobSkill : "requires"
+    Skill ||--o{ JobSkill : "linked_to"
 
 ```
 
