@@ -13,3 +13,8 @@ Connecs to:
 {# Override the browser tab title defined in base.html #}
 {% block title %}Entdecken - Uni2Work {% endblock %}
 
+{# Override the extra_css block from base.html so this page loads entdecken.css 
+instead of sign-in.css #}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/entdecken.css') }}">
+{% endblock %}
