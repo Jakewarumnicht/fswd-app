@@ -50,6 +50,20 @@ class Company(db.Model):
     jobs = db.relationship('JobPosting', back_populates='company')
     skills = db.relationship(Skill, secondary='company_skill', back_populates='companies')
 
+    def to_dict(self):
+        return {
+            'id': self.id,
+            'name': self.name,
+            'description': self.description,
+            'industry': self.industry,
+            'location': self.location,
+            'size': self.size,
+            'founded_year': self.founded_year,
+            'website_url': self.website_url,
+            'career_email': self.career_email,
+            'skills': [skill.name for skill in self.skills],
+        }
+
 #JobPosting (Automatisch von der Website geholte Werkstudentenstellen)
 class JobPosting(db.Model):
     __tablename__ = 'job_posting'
@@ -66,8 +80,24 @@ class JobPosting(db.Model):
     company = db.relationship(Company, back_populates='jobs')
     skills = db.relationship(Skill, secondary='job_skill', back_populates='jobs')
 
+    def to_dict(self):
+        return {
+            'id': self.id,
+            'company_id': self.company_id,
+            'company': self.company.name,
+            'title': self.title,
+            'description': self.description,
+            'work_model': self.work_model,
+            'hours_min': self.hours_min,
+            'hours_max': self.hours_max,
+            'min_semester': self.min_semester,
+            'apply_url': self.apply_url,
+            'is_active': self.is_active,
+            'skills': [skill.name for skill in self.skills],
+        }
+    
 # ==========================================
-# Role, User (Authentifizierung)
+# Role, User (Authentication)
 # ==========================================
 
  # User roles (z.b. student) used for access control

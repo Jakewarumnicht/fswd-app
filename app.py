@@ -127,6 +127,9 @@ def edit_profile():
 
     return render_template('edit_profile.html', form=form)
        
+# Import echter Stellen (flask import-jobs) laden
+import importer
+
 # Unternehmensseiten (Blueprint) anmelden
 from company import company_bp
 app.register_blueprint(company_bp)
@@ -136,7 +139,7 @@ app.register_blueprint(company_bp)
 
 def _get_current_student_skills():
     if current_user.is_authenticated:
-        return[skill.name for skill in current_user_skills]
+        return[skill.name for skill in current_user.skills]
     return[]
 
 # Redirect root URL to /entdecken
@@ -249,3 +252,6 @@ def company_detail(company_id):
         ranked_jobs=ranked_jobs,
         student_skills=student_skills,
     )
+# REST-API (JSON) anmelden
+from api import api_bp
+app.register_blueprint(api_bp)
