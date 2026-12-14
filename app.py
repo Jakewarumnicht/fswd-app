@@ -15,7 +15,7 @@ app.config.from_mapping(
 # Import db after creating app 
 from db import db, StudyProgram, Skill, Company, JobPosting, User, Role
 from matching import calculate_match, rank_companies, rank_jobs
-from forms import RegistrationForm, LoginForm
+from forms import RegistrationForm, LoginForm, ProfileForm
 
 # Activate Bootstrap-Flask helper macros for templates
 bootstrap = Bootstrap5(app)
@@ -99,6 +99,26 @@ def login():
 @role_required('student')
 def profile():
     return render_template('profile.html')
+
+
+# Lets the logged-in student change study program, semester and skills
+@app.route('/profile/edit', methods=['GET', 'POST'])
+@login_required
+@role_required('student')
+def edit_profile():
+    form = ProfileForm()
+    form.study_program.choices = [(p.id, p.name) for p in db.session.execute(db.select(StudyProgram)).scalars()]
+    form.skills.choices = [(s.id, s.name) for s in db.session.execute(db.select(Skill)).scalars()]
+
+    if form.validate_on_submit():
+        # Saves the new values for the logged-in student
+        current_user.study_program_id = form.study_program.data
+        current_user.semester = form.semester.data
+        current_user.skills = [db.session.get(Skill, skill_id) for skill_id in form.skills.data]
+        db.session.commit()
+        return redirect(url_for('profile'))
+
+    return render_template('edit_profile.html', form=form)
        
 # Unternehmensseiten (Blueprint) anmelden
 from company import company_bp
