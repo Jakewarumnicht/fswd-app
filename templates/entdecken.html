@@ -100,6 +100,18 @@ instead of sign-in.css #}
           </div> 
 
 {# Industry dropdown #}
+<div class="col-12 col-sm-6 col-lg-3">
+            <label for="industry" class="form-label small fw-semibold text-muted">Branche</label>
+            <select id="industry" name="industry" class="form-select">
+              <option value="">Alle Branchen</option>
+              {% for industry in industries %}
+                <option value="{{ industry }}" {% if filters.industry == industry %}selected{% endif %}>
+                  {{ industry }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
 
 {# Location dropdown #}
 
