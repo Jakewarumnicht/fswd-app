@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% from 'bootstrap5/form.html' import render_form %}
+
+{% block title %}Registrieren{% endblock %}
+
+{% block content %}
+  <h1>Registrieren</h1>
+  {{ render_form(form) }}
+{% endblock %}
