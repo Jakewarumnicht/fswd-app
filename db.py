@@ -1,12 +1,128 @@
-#User (Login)
+from datetime import datetime, timezone
+import click
+from flask_sqlalchemy import SQLAlchemy
+from app import app
 
-#Student profile (Profil der Studierenden)
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///uni2work.sqlite'
 
-#company (Automatisch importierte Unternehmensdaten)
+db = SQLAlchemy()
+db.init_app(app)
 
-#Jobposting (Automatisch von der Website geholte Werkstudentenstellen)
+# ==========================================
+# StudyProgram, Skill, Company, JobPosting
+# ==========================================
 
-#Tag (Schlagwörter)
 
-#Bookmark (Merklsite für intressante Unternehmen)
+#StudyProgram Table
+class StudyProgram(db.Model):
+    __tabblename__ = 'study_program'
+    id = db.Column(db.Integer, primary_key=True, index=True)
+    name = db.Column(db.String, nullable=False)
+    skills = db.relationship('Skill', secondary='study_program_skill', back_populates='study_programs')
 
+#Skill table
+class Skill(db.Model):
+    __tablename__ = 'skill'
+    id = db.Column(db.Integer, primary_key=True, index=True)
+    name = db.Column(db.String, nullable=False)
+    study_programs = db.relationship(StudyProgram, secondary='study_program_skill', back_populates='skills')
+    companies = db.relationship('Company', secondary='company_skill', back_populates='skills')
+    jobs = db.relationship('JobPosting', secondary='job_skill', back_populates='skills')
+
+
+#Company table(Automatisch importierte Unternehmensdaten)
+class Company(db.Model):
+    __tablename__ = 'company'
+    id = db.Column(db.Integer, primary_key=True, index=True)
+    name  = db.Column(db.String, nullable=False)
+    description = db.Column(db.Text)
+    industry = db.Column(db.String)
+    location = db.Column(db.String)
+    size = db.Column(db.String)
+    founded_year = db.Column(db.Integer)
+    website_url = db.Column(db.String)
+    career_email = db.Column(db.String)
+    last_synced_at = db.Column(db.DateTime)
+    jobs = db.relationship('JobPosting', back_populates='company')
+    skills = db.relationship(Skill, secondary='company_skill', back_populates='companies')
+
+    def to_dict(self):
+        return {
+            'id': self.id,
+            'name': self.name,
+            'description': self.description,
+            'industry': self.industry,
+            'location': self.location,
+            'size': self.size,
+            'founded_year': self.founded_year,
+            'website_url': self.website_url,
+            'career_email': self.career_email,
+            'skills': [skill.name for skill in self.skills],
+        }
+
+#JobPosting (Automatisch von der Website geholte Werkstudentenstellen)
+class JobPosting(db.Model):
+    __tablename__ = 'job_posting'
+    id = db.Column(db.Integer, primary_key=True, index=True)
+    company_id = db.Column(db.Integer, db.ForeignKey('company.id'), nullable=False)
+    title = db.Column(db.String, index=True)
+    description = db.Column(db.Text)
+    work_model = db.Column(db.String) # Homeoffice, Hybrid, Vor Ort
+    hours_min = db.Column(db.Integer)
+    hours_max = db.Column(db.Integer)
+    min_semester = db.Column(db.Integer)
+    apply_url = db.Column(db.String)
+    is_active = db.Column(db.Boolean, default=True, nullable=False)
+    company = db.relationship(Company, back_populates='jobs')
+    skills = db.relationship(Skill, secondary='job_skill', back_populates='jobs')
+
+    def to_dict(self):
+        return {
+            'id': self.id,
+            'company_id': self.company_id,
+            'company': self.company.name,
+            'title': self.title,
+            'description': self.description,
+            'work_model': self.work_model,
+            'hours_min': self.hours_min,
+            'hours_max': self.hours_max,
+            'min_semester': self.min_semester,
+            'apply_url': self.apply_url,
+            'is_active': self.is_active,
+            'skills': [skill.name for skill in self.skills],
+        }
+
+
+
+# ==========================================
+# Join Table
+# ==========================================
+
+study_program_skill = db.Table(
+    'study_program_skill',
+    db.Column('study_program_id', db.Integer, db.ForeignKey('study_program.id'), primary_key=True),
+    db.Column('skill_id', db.Integer, db.ForeignKey('skill.id'), primary_key=True) 
+)
+
+company_skill = db.Table(
+    'company_skill',
+    db.Column('company_id', db.Integer, db.ForeignKey('company.id'), primary_key=True),
+    db.Column('skill_id', db.Integer, db.ForeignKey('skill.id'), primary_key=True)
+)
+
+job_skill = db.Table(
+    'job_skill',
+    db.Column('job_id', db.Integer, db.ForeignKey('job_posting.id'), primary_key=True),
+    db.Column('skill_id', db.Integer, db.ForeignKey('skill.id'), primary_key=True)
+)
+
+
+
+@click.command('init-db')
+def init():
+    with app.app_context():
+        db.drop_all()
+        db.create_all()
+    click.echo('Database has been initialized.')
+
+app.cli.add_command(init)
