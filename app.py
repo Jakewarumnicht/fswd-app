@@ -180,10 +180,15 @@ def _get_current_student_skills():
         return[skill.name for skill in current_user.skills]
     return[]
 
-# Redirect root URL to /entdecken
-@app.route("/")
-def index():
-    return redirect(url_for("discover"))
+# Student dashboard: shows top matched companies right after login
+@app.route("/dashboard")
+@login_required
+@role_required("student")
+def dashboard():
+    companies = db.session.execute(db.select(Company)).scalar.all()
+    student_skills = _get_current_student_skills()
+
+    
 
 
 # Discovery & search page: filters companies from SQLite and ranks them by match socre
