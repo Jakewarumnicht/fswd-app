@@ -2,27 +2,33 @@
 
 {% for bookmark in bookmarks %}
 <div>
-  <p>Stelle: {{ bookmark[2] }}</p>
-  <p>Status: {{ bookmark[3] }}</p>
-  <form action="{{ url_for('change_status', bookmark_id=bookmark[0]) }}" method="POST">
-    <select name="status">
-      <option value="gemerkt">Gemerkt</option>
-      <option value="beworben">Beworben</option>
-      <option value="interview">Interview</option>
-      <option value="abgelehnt">Abgelehnt</option>
-    </select>
-    <button type="submit">Status ändern</button>
-  </form>
-  <p>Notiz: {{ bookmark[4] }}</p>
-  <form action="{{ url_for('change_note', bookmark_id=bookmark[0]) }}" method="POST">
-    <input type="text" name="note" value="{{ bookmark[4] or ' ' }}">
-    <button type="submit">Notiz speichern</button>
-  </form>
-  <form action="{{ url_for('remove_bookmark', bookmark_id=bookmark[0]) }}" method="POST">
-    <button type="submit">Löschen</button>
-  </form>
+    <p>Stelle: {{ bookmark.job_id }}</p>
+    <p>Status: {{ bookmark.status }}</p>
+
+    <form action="{{ url_for('change_status', bookmark_id=bookmark.id) }}" method="POST">
+        <select name="status">
+            <option value="gemerkt">Gemerkt</option>
+            <option value="beworben">Beworben</option>
+            <option value="interview">Interview</option>
+            <option value="abgelehnt">Abgelehnt</option>
+        </select>
+        <button type="submit">Status ändern</button>
+    </form>
+
+    <p>Notiz: {{ bookmark.note }}</p>
+
+    <form action="{{ url_for('change_note', bookmark_id=bookmark.id) }}" method="POST">
+        <input type="text" name="note" value="{{ bookmark.note or '' }}">
+        <button type="submit">Notiz speichern</button>
+    </form>
+
+    <form action="{{ url_for('remove_bookmark', bookmark_id=bookmark.id) }}" method="POST">
+        <button type="submit">Löschen</button>
+    </form>
 </div>
+
 <hr>
+
 {% else %}
 <p>Du hast noch keine Stellen gespeichert.</p>
 {% endfor %}
