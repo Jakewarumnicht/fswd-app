@@ -188,7 +188,24 @@ def dashboard():
     companies = db.session.execute(db.select(Company)).scalar.all()
     student_skills = _get_current_student_skills()
 
-    
+    # Reuse matching.py to get matching companies sorted by score (highest first)
+    matching_companies = rank_companies(
+        companies,
+        student_skills,
+        only_matching=True,
+    )
+
+    # Show top 5 recommendations son the dashboard 
+    top_matches = matching_companies[:5]
+    total_open_jobs = sum(item["active_job_count"]for item in matching_companies)
+
+    return render_template(
+        "dashboard.html",
+        top_matches=top_matches,
+        total_matching_count=len(matching_companies),
+        total_open_jobs=total_open_jobs,
+        student_skills=student_skills,
+    )
 
 
 # Discovery & search page: filters companies from SQLite and ranks them by match socre
