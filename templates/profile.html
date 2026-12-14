@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Mein Profil{% endblock %}
+
+{% block content %}
+  <h1>Mein Profil</h1>
+  <p><strong>E-Mail:</strong> {{ current_user.email }}</p>
+  <p><strong>Studiengang:</strong> {{ current_user.study_program.name }}</p>
+  <p><strong>Fachsemester:</strong> {{ current_user.semester }}</p>
+  <p><strong>Skills:</strong>
+    {% for skill in current_user.skills %}
+      <span class="badge bg-primary">{{ skill.name }}</span>
+    {% else %}
+      Noch keine Skills ausgewählt.
+    {% endfor %}
+  </p>
+{% endblock %}
