@@ -1,6 +1,6 @@
 import click
 from app import app
-from db import db, Skill, Company, JobPosting
+from db import db, Skill, Company, JobPosting, StudyProgram, Role, User
 
 
 @click.command('seed-db')
@@ -58,6 +58,24 @@ def seed():
             skills=[skills['Java'], skills['SQL'], skills['Excel']],
             jobs=[JobPosting(title='Werkstudent Java-Entwicklung', work_model='Homeoffice', hours_max=20, apply_url='https://www.fintrust.example/jobs', skills=[skills['Java'], skills['SQL']])],
         ))
+
+        
+        # Study programs, roles and test users for login and registration
+        programs = {}
+        for name in ['Wirtschaftsinformatik', 'Informatik', 'BWL', 'Wirtschaftsingenieurwesen']:
+            programs[name] = StudyProgram(name=name)
+            db.session.add(programs[name])
+
+        student_role = Role(name='student')
+        admin_role = Role(name='admin')
+        db.session.add_all([student_role, admin_role])
+
+        student = User(email='student@test.de', semester=3, role=student_role, study_program=programs['Wirtschaftsinformatik'], skills=[skills['Python'], skills['SQL']])
+        student.set_password('student123')
+        admin = User(email='admin@test.de', role=admin_role)
+        admin.set_password('admin123')
+        db.session.add_all([student, admin])
+
         db.session.commit()
     click.echo('Testdaten angelegt.')
 
