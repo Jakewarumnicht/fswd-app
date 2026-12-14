@@ -77,8 +77,21 @@
         </div>
       </div>
 
+{# Section header for recommended companies + link to full discovery search #}
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h2 class="h4 fw-bold mb-0">Empfohlene Unternehmen für dich</h2>
+        <a href="{{ url_for('discover') }}" class="btn btn-sm btn-outline-primary">
+          Alle Unternehmen entdecken &rarr;
+        </a>
+      </div>
 
+      {# Top recommended company cards #}
+      <div class="d-flex flex-column gap-3">
+        {% for item in top_matches %}
+          {% set company = item.company %}
+          {% set match = item.match %}
 
+       
 
 
 
