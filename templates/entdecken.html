@@ -68,7 +68,18 @@ instead of sign-in.css #}
             Finde passende Unternehmen und Werkstudentenstellen basierend auf deinen Schlagwörtern.
           </p>
 
+    {# Display the student's active skills passed from _get_current_student_skills()
+             so the user knows which keywords drive the match percentages #}
+          <div class="d-flex flex-wrap align-items-center gap-1">
+            <span class="small text-muted me-1">Aktive Profil-Skills:</span>
+            {% for skill in student_skills %}
+              <span class="u2w-info-pill">{{ skill }}</span>
+            {% endfor %}
+          </div>
+        </div>
+
     
- 
+
+
  
 
