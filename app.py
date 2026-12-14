@@ -32,7 +32,6 @@ import seed
 def load_user(user_id):
     return db.session.get(User, int(user_id))
 
-
 # Only lets users with the given role open the page otherwise shows an error
 def role_required(role_name):
     def decorator(view):
