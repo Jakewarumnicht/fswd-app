@@ -153,4 +153,27 @@ instead of sign-in.css #}
             </select>
           </div>
 
+{# Checkbox: hide 0% matches #}
+<div class="col-12 col-lg-6 d-flex align-items-end">
+            <div class="form-check mb-2">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="only_matching"
+                name="only_matching"
+                value="1"
+                {% if filters.only_matching %}checked{% endif %}
+              >
+              <label class="form-check-label small fw-medium" for="only_matching">
+                Nur Unternehmen, die zu meinem Profil passen
+              </label>
+            </div>
+          </div>
+        </div>
 
+{# submit and reset buttons #}      
+<div class="d-flex flex-wrap gap-2 mt-3 pt-3 border-top">
+          <button type="submit" class="btn btn-primary px-4">Filter anwenden</button>
+          <a href="{{ url_for('discover') }}" class="btn btn-outline-secondary">Zurücksetzen</a>
+        </div>
+      </form>
