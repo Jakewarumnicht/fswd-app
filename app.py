@@ -12,7 +12,7 @@ app.config.from_mapping(
 )
 
 # Import db after creating app 
-from db import db, StudyProgram, Skill, Company, JobPosting
+from db import db, StudyProgram, Skill, Company, JobPosting, User
 from matching import calulate_match, rank_companies, rank_jobs
 
 # Activate Bootstrap-Flask helper macros for templates
@@ -22,3 +22,8 @@ bootstrap = Bootstrap5(app)
 login_manager = LoginManager(app)
 login_manager.login_view = 'login'
 
+
+# Loads the logged-in user from the database by the id saved in the session
+@login_manager.user_loader
+def load_user(user_id):
+    return db.session.get(User, int(user_id))
