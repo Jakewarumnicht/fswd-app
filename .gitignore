@@ -5,4 +5,5 @@ __pycache__/
 venv/
 
 # Optional: ignore instance folder (used by Flask web app, e.g., for SQLite database)
-instance/
+instance/*
+!instance/uni2work.sqlite
