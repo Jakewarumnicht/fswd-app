@@ -73,20 +73,23 @@ Vorher: Die App wie in der README beschrieben installieren und die virtuelle Umg
 
 ## Portfolio Ownership
 
-[Indicate your [Portfolio Ownership](https://hwrberlin.github.io/fswd/assessment.html#vertical-feature-and-portfolio-ownership). Usually, it will be sufficicent to just write something like: "I owned Portfolio **B** in our **4-person** team."
-
-**In addition**, supply ample proof of ownership, primarily through work diary entries, git commit traces, and other useful artifacts. Maintain a table like this.]
+I owned Portfolio **B** in our **4-person** team.
 
 | Portfolio Task | Proof |
 | :-- | :-- |
-| **Discovery Process** | |
-| Plan discovery activities | [Discovery Plan](../product-discovery/material/02-up/.todo) |
-| Maintain discovery evidence | *01.11.:* I reminded everybody to upload their discovery evidence |
-| | *05.11.:* I checked all uploads for completeness |
-**API** | |
-| Integrate API behavior | [74a6b7](https://github.com/hwrberlin/fswd/commit/74a6b7) |
-| | |
-| | |
+| **App Scope** | |
+| Synthesize discovery findings | |
+| Maintain the value proposition | [7bd11d2](https://github.com/Jakewarumnicht/fswd-app/commit/7bd11d2): Testfirma bewusst ohne Stelle, da laut Value Proposition auch Firmen ohne Stelle angezeigt werden |
+| | [ca8981c](https://github.com/Jakewarumnicht/fswd-app/commit/ca8981c): Schlagwörter werden automatisch aus dem Stellentext ermittelt, wie in der Value Proposition beschrieben |
+| Control project scope | [DD01](../design-decision/01-datenquelle-stellen.md): automatischer Import statt Firmenkonto, passend zur Value Proposition |
+| Maintain feedback response | |
+| **Data Integration** | |
+| Integrate the data model | [addec04](https://github.com/Jakewarumnicht/fswd-app/commit/addec04), [16607fe](https://github.com/Jakewarumnicht/fswd-app/commit/16607fe), [27cd100](https://github.com/Jakewarumnicht/fswd-app/commit/27cd100): Beziehungen und Spaltennamen in db.py korrigiert |
+| Coordinate data constraints | |
+| Review schema changes | [DD02](../design-decision/02-erneuter-import.md): Datenmodell geprüft, Merkliste speichert Firmen und keine Stellen |
+| Verify database readiness | [da620b7](https://github.com/Jakewarumnicht/fswd-app/commit/da620b7): flask init-db im Walkthrough ergänzt |
+| | *13.12.:* Walkthrough mit init-db, seed-db und Import komplett getestet |
+| | [0916d3e](https://github.com/Jakewarumnicht/fswd-app/commit/0916d3e): SQLite-Datei ins Repository, .gitignore angepasst |
 
 ---
 
