@@ -14,9 +14,6 @@ app.config.from_mapping(
 
 # Import db after creating app 
 from db import db, StudyProgram, Skill, Company, JobPosting, User
-from matching import calulate_match, rank_companies, rank_jobs
-
-from db import db, StudyProgram, Skill, Company, JobPosting
 from matching import calculate_match, rank_companies, rank_jobs
 
 # Activate Bootstrap-Flask helper macros for templates
