@@ -91,7 +91,7 @@ def discover():
 
     # Calculate match percentages and sort campanies using matching.py
     student_skills = _get_current_student_skills()
-    ranked_companies = ranked_companies(
+    ranked_companies = rank_companies(
         companies,
         student_skills,
         only_matching=only_matching,
