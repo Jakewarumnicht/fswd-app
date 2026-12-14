@@ -114,9 +114,43 @@ instead of sign-in.css #}
 
 
 {# Location dropdown #}
-
+<div class="col-12 col-sm-6 col-lg-3">
+            <label for="location" class="form-label small fw-semibold text-muted">Standort</label>
+            <select id="location" name="location" class="form-select">
+              <option value="">Alle Standorte</option>
+              {% for location in locations %}
+                <option value="{{ location }}" {% if filters.location == location %}selected{% endif %}>
+                  {{ location }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
 {# Company size dropdown #}
+<div class="col-12 col-sm-6 col-lg-3">
+    <label for="size" class="form-label small fw.semibold text-muted">Unternehmensgröße</label>
+    <select id="size" name="size" class="form-select">
+              <option value="">Alle Größen</option>
+              {% for size in sizes %}
+                <option value="{{ size }}" {% if filters.size == size %}selected{% endif %}>
+                  {{ size }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
+</div>
 
 {# Work model dropdown #}
+<div class="col-12 col-sm-6 col-lg-3">
+            <label for="work_model" class="form-label small fw-semibold text-muted">Arbeitsmodell</label>
+            <select id="work_model" name="work_model" class="form-select">
+              <option value="">Alle Arbeitsmodelle</option>
+              {% for model in work_models %}
+                <option value="{{ model }}" {% if filters.work_model == model %}selected{% endif %}>
+                  {{ model }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
 
 
