@@ -84,7 +84,9 @@ instead of sign-in.css #}
     </span>
 </div>
  
-{# Search & Filter Form #}
+{# Search & Filter Form: Uses get method, so all chosen filters apper in the URL query string 
+and can be read via request.args.get in app.py #}
+ 
  
 {# Industry dropdown #}
 
