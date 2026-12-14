@@ -1,5 +1,7 @@
 from flask import Flask, render_template, redirect, url_for, request, abort
 from flask_bootstrap import Bootstrap5
+from flask_login import LoginManager, login_required, logout_user, current_user, login_user
+from functools import wraps
 
 # Initialze the Flask web application
 app = Flask(__name__)
@@ -11,16 +13,120 @@ app.config.from_mapping(
 )
 
 # Import db after creating app 
-from db import db, StudyProgram, Skill, Company, JobPosting
+from db import db, StudyProgram, Skill, Company, JobPosting, User, Role
 from matching import calculate_match, rank_companies, rank_jobs
+from forms import RegistrationForm, LoginForm, ProfileForm
 
 # Activate Bootstrap-Flask helper macros for templates
 bootstrap = Bootstrap5(app)
 
+# Activate Flask-Login to manage logged-in users
+login_manager = LoginManager(app)
+login_manager.login_view = 'login'
 
 # Testdaten-Befehl (flask seed-db) laden
 import seed
 
+# Loads the logged-in user from the database by the id saved in the session
+@login_manager.user_loader
+def load_user(user_id):
+    return db.session.get(User, int(user_id))
+
+
+# Only lets users with the given role open the page otherwise shows an error
+def role_required(role_name):
+    def decorator(view):
+        @wraps(view)
+        def wrapper(*args, **kwargs):
+            if current_user.role.name != role_name:
+                abort(403)
+            return view(*args, **kwargs)
+        return wrapper
+    return decorator
+
+# Logs the user out and sends them to the login page
+@app.route('/logout')
+@login_required
+def logout():
+    logout_user()
+    return redirect(url_for('login'))
+
+# Shows the registration form, study programs and skills come from the database
+@app.route('/register', methods=['GET', 'POST'])
+def register():
+    form = RegistrationForm()
+    form.study_program.choices = [(p.id, p.name) for p in db.session.execute(db.select(StudyProgram)).scalars()]
+    form.skills.choices = [(s.id, s.name) for s in db.session.execute(db.select(Skill)).scalars()]
+
+    if form.validate_on_submit(): 
+
+        # Stops if the email is already registered
+        existing_user = db.session.execute(db.select(User).where(User.email == form.email.data)).scalar_one_or_none()
+        if existing_user:
+            form.email.errors.append('Diese E-Mail ist schon registriert.')
+            return render_template('register.html', form=form)
+        
+        # Creates the new student with the data from the form
+        student_role = db.session.execute(db.select(Role).where(Role.name == 'student')).scalar_one()
+        user = User(email=form.email.data, semester=form.semester.data, study_program_id=form.study_program.data, role=student_role)
+        user.set_password(form.password.data)
+        user.skills = [db.session.get(Skill, skill_id) for skill_id in form.skills.data]
+        db.session.add(user)
+        db.session.commit()
+        return redirect(url_for('login'))
+    
+    return render_template('register.html', form=form)
+
+
+
+# Shows the login form and logs the user in if email and password are correct
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    form = LoginForm()
+
+    if form.validate_on_submit():
+        user = db.session.execute(db.select(User).where(User.email == form.email.data)).scalar_one_or_none()
+        if user and user.check_password(form.password.data):
+            login_user(user)
+            return redirect(url_for('index'))
+        form.password.errors.append('E-Mail oder Passwort ist falsch.')
+
+    return render_template('login.html', form=form)
+
+# Shows the profile page of the logged-in student
+@app.route('/profile')
+@login_required
+@role_required('student')
+def profile():
+    return render_template('profile.html')
+
+
+# Lets the logged-in student change study program, semester and skills
+@app.route('/profile/edit', methods=['GET', 'POST'])
+@login_required
+@role_required('student')
+def edit_profile():
+    form = ProfileForm()
+    form.study_program.choices = [(p.id, p.name) for p in db.session.execute(db.select(StudyProgram)).scalars()]
+    form.skills.choices = [(s.id, s.name) for s in db.session.execute(db.select(Skill)).scalars()]
+
+    if form.validate_on_submit():
+        # Saves the new values for the logged-in student
+        current_user.study_program_id = form.study_program.data
+        current_user.semester = form.semester.data
+        current_user.skills = [db.session.get(Skill, skill_id) for skill_id in form.skills.data]
+        db.session.commit()
+        return redirect(url_for('profile'))
+
+    
+    # Fills the form with the current values when the page is opened
+    if request.method == 'GET':
+        form.study_program.data = current_user.study_program_id
+        form.semester.data = current_user.semester
+        form.skills.data = [skill.id for skill in current_user.skills]
+
+    return render_template('edit_profile.html', form=form)
+       
 # Unternehmensseiten (Blueprint) anmelden
 from company import company_bp
 app.register_blueprint(company_bp)
