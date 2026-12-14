@@ -92,6 +92,13 @@ def login():
         form.password.errors.append('E-Mail oder Passwort ist falsch.')
 
     return render_template('login.html', form=form)
+
+# Shows the profile page of the logged-in student
+@app.route('/profile')
+@login_required
+@role_required('student')
+def profile():
+    return render_template('profile.html')
        
 # Unternehmensseiten (Blueprint) anmelden
 from company import company_bp
