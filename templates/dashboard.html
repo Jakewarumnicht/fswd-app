@@ -34,3 +34,53 @@
         </div>
       </div>
     </aside>
+
+{# =================  main content area ================= #}
+<main class="col-12 col-md-9 col-lg-10 p-4 p-lg-5">
+
+      {# header #}
+      <div class="mb-4">
+        <h1 class="h2 fw-bold mb-1">Willkommen zurück</h1>
+        <p class="text-muted mb-0">
+          Hier sind deine besten Unternehmens-Matches auf Basis deines Profils.
+        </p>
+      </div>
+
+
+{# Quick summary card (3.column Bootstrap grid) #}
+<div class="row g-3 mb-4">
+        <div class="col-12 col-md-4">
+          <div class="u2w-card p-3 shadow-sm h-100">
+            <div class="text-muted small">Passende Unternehmen</div>
+            <div class="fs-3 fw-bold text-primary">{{ total_matching_count }}</div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="u2w-card p-3 shadow-sm h-100">
+            <div class="text-muted small">Offene Werkstudentenstellen</div>
+            <div class="fs-3 fw-bold text-dark">{{ total_open_jobs }}</div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="u2w-card p-3 shadow-sm h-100">
+            <div class="text-muted small mb-1">Deine Schlagwörter</div>
+            <div class="d-flex flex-wrap gap-1">
+              {% for skill in student_skills %}
+                <span class="u2w-info-pill">{{ skill }}</span>
+              {% else %}
+                <span class="text-muted small">Keine Skills hinterlegt</span>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+
+
+
