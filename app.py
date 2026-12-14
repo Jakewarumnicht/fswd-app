@@ -13,8 +13,9 @@ app.config.from_mapping(
 )
 
 # Import db after creating app 
-from db import db, StudyProgram, Skill, Company, JobPosting, User
+from db import db, StudyProgram, Skill, Company, JobPosting, User, Role
 from matching import calculate_match, rank_companies, rank_jobs
+from forms import RegistrationForm, LoginForm
 
 # Activate Bootstrap-Flask helper macros for templates
 bootstrap = Bootstrap5(app)
@@ -30,7 +31,6 @@ import seed
 @login_manager.user_loader
 def load_user(user_id):
     return db.session.get(User, int(user_id))
-
 
 
 # Only lets users with the given role open the page otherwise shows an error
@@ -51,6 +51,27 @@ def logout():
     logout_user()
     return redirect(url_for('login'))
 
+# Shows the registration form, study programs and skills come from the database
+@app.route('/register', methods=['GET', 'POST'])
+def register():
+    form = RegistrationForm()
+    form.study_program.choices = [(p.id, p.name) for p in db.session.execute(db.select(StudyProgram)).scalars()]
+    form.skills.choices = [(s.id, s.name) for s in db.session.execute(db.select(Skill)).scalars()]
+
+    if form.validate_on_submit():
+
+        # Creates the new student with the data from the form
+        student_role = db.session.execute(db.select(Role).where(Role.name == 'student')).scalar_one()
+        user = User(email=form.email.data, semester=form.semester.data, study_program_id=form.study_program.data, role=student_role)
+        user.set_password(form.password.data)
+        user.skills = [db.session.get(Skill, skill_id) for skill_id in form.skills.data]
+        db.session.add(user)
+        db.session.commit()
+        return redirect(url_for('login'))
+    
+    return render_template('register.html', form=form)
+
+       
 # Unternehmensseiten (Blueprint) anmelden
 from company import company_bp
 app.register_blueprint(company_bp)
