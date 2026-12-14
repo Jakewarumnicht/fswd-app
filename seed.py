@@ -10,7 +10,7 @@ def seed():
         for name in ['Python', 'Java', 'SQL', 'Marketing', 'Excel']:
             skills[name] = Skill(name=name)
             db.session.add(skills[name])
-        
+          
         db.session.add(Company(
             name='TechNova GmbH',
             description='Softwareentwicklung für kleine und mittlere Unternehmen',

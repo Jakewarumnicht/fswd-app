@@ -1,0 +1,7 @@
+/* Styles for all Uni2Work pages, based on our UI design */
+
+/* White page background and dark text */
+body {
+  background-color: #ffffff;
+  color: #0f1b2d;
+}
