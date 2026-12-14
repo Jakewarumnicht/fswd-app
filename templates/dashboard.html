@@ -115,7 +115,41 @@
                   {% endif %}
                 </span>
               </div>
-            </div>   
+            </div>
+
+        {# company description #}
+           {% if company.description %}
+              <p class="text-secondary mb-3">{{ company.description }}</p>
+            {% endif %}
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pt-3 border-top">
+              <div class="d-flex flex-wrap gap-2">
+                {% for skill in company.skills %}
+                  {% if skill.name in match.matched_skills %}
+                    <span class="u2w-info-pill">{{ skill.name }}</span>
+                  {% else %}
+                    <span class="u2w-skill-pill">{{ skill.name }}</span>
+                  {% endif %}
+                {% endfor %}
+              </div>
+
+              <a href="{{ url_for('company_detail', company_id=company.id) }}" class="btn btn-sm btn-primary px-3">
+                Details ansehen &rarr;
+              </a>
+            </div>
+          </article>
+        {% else %}
+          <div class="u2w-card p-4 text-center text-muted">
+            Aktuell gibt es noch keine direkten Profil-Matches.
+            <a href="{{ url_for('discover') }}">Alle Unternehmen durchsuchen</a>
+          </div>
+        {% endfor %}
+      </div>
+
+    </main>
+  </div>
+</div>
+{% endblock %}    
 
 
 
