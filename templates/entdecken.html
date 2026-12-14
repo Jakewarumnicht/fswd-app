@@ -38,7 +38,7 @@ instead of sign-in.css #}
 
     {# Vertical navigation links; "Entdecken" gets the .active highlight class. #}
     <nav class="d-flex flex-column gap-1">
-          <a href="#" class="u2w-nav-link">Dashboard</a>
+          <a href="{{ url_for('dashboard') }}" class="u2w-nav-link">Dashboard</a>
           <a href="{{ url_for('discover') }}" class="u2w-nav-link active">Entdecken</a>
           <a href="#" class="u2w-nav-link">Merkliste</a>
           <a href="#" class="u2w-nav-link">Mein Profil</a>
