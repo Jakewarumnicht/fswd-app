@@ -21,3 +21,11 @@ class LoginForm(FlaskForm):
     email = EmailField('E-Mail', validators=[DataRequired()])
     password = PasswordField('Passwort', validators=[DataRequired()])
     submit = SubmitField('Einloggen')
+
+    
+# Form for editing the study program, semester and skills of a student
+class ProfileForm(FlaskForm):
+    study_program = SelectField('Studiengang', coerce=int, validators=[DataRequired()])
+    semester = IntegerField('Fachsemester', validators=[DataRequired(), NumberRange(min=1, max=20)])
+    skills = SelectMultipleField('Skills', coerce=int, widget=ListWidget(prefix_label=False), option_widget=CheckboxInput())
+    submit = SubmitField('Speichern')
