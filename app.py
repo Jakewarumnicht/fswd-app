@@ -1,6 +1,6 @@
 from flask import Flask, render_template, redirect, url_for, request, abort
 from flask_bootstrap import Bootstrap5
-from flask_login import LoginManager, login_required, logout_user, current_user
+from flask_login import LoginManager, login_required, logout_user, current_user, login_user
 from functools import wraps
 
 # Initialze the Flask web application
@@ -77,6 +77,21 @@ def register():
     
     return render_template('register.html', form=form)
 
+
+
+# Shows the login form and logs the user in if email and password are correct
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    form = LoginForm()
+
+    if form.validate_on_submit():
+        user = db.session.execute(db.select(User).where(User.email == form.email.data)).scalar_one_or_none()
+        if user and user.check_password(form.password.data):
+            login_user(user)
+            return redirect(url_for('index'))
+        form.password.errors.append('E-Mail oder Passwort ist falsch.')
+
+    return render_template('login.html', form=form)
        
 # Unternehmensseiten (Blueprint) anmelden
 from company import company_bp
