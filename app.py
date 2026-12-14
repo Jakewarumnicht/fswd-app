@@ -9,7 +9,7 @@ app = Flask(__name__)
 
 @app.route("/")
 def index():
-    return render_template("index.html")
+    return redirect(url_for("dashboard"))
 
 @app.route("/bookmarks")
 def bookmarks():
