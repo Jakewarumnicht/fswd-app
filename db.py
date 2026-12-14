@@ -28,8 +28,8 @@ class Skill(db.Model):
     __tablename__ = 'skill'
     id = db.Column(db.Integer, primary_key=True, index=True)
     name = db.Column(db.String, nullable=False)
-    study_program_id = db.relationship(StudyProgram, secondary='study_program_skill', back_populates='skills')
-    companies = db.relationship('company', secondary='company_skill', back_populates='skills')
+    study_programs = db.relationship(StudyProgram, secondary='study_program_skill', back_populates='skills')
+    companies = db.relationship('Company', secondary='company_skill', back_populates='skills')
     jobs = db.relationship('JobPosting', secondary='job_skill', back_populates='skills')
     users = db.relationship('User', secondary='user_skill', back_populates='skills')
 
@@ -48,7 +48,7 @@ class Company(db.Model):
     career_email = db.Column(db.String)
     last_synced_at = db.Column(db.DateTime)
     jobs = db.relationship('JobPosting', back_populates='company')
-    skills = db.relationship(Skill, secondary='company_skill', back_populates='company')
+    skills = db.relationship(Skill, secondary='company_skill', back_populates='companies')
 
 #JobPosting (Automatisch von der Website geholte Werkstudentenstellen)
 class JobPosting(db.Model):
@@ -60,7 +60,7 @@ class JobPosting(db.Model):
     work_model = db.Column(db.String) # Homeoffice, Hybrid, Vor Ort
     hours_min = db.Column(db.Integer)
     hours_max = db.Column(db.Integer)
-    min_Semester = db.Column(db.Integer)
+    min_semester = db.Column(db.Integer)
     apply_url = db.Column(db.String)
     is_active = db.Column(db.Boolean, default=True, nullable=False)
     company = db.relationship(Company, back_populates='jobs')

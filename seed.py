@@ -1,0 +1,65 @@
+import click
+from app import app
+from db import db, Skill, Company, JobPosting
+
+
+@click.command('seed-db')
+def seed():
+    with app.app_context():
+        skills = {}
+        for name in ['Python', 'Java', 'SQL', 'Marketing', 'Excel']:
+            skills[name] = Skill(name=name)
+            db.session.add(skills[name])
+        
+        db.session.add(Company(
+            name='TechNova GmbH',
+            description='Softwareentwicklung für kleine und mittlere Unternehmen',
+            industry='IT',
+            location='Berlin',
+            size='10-49',
+            founded_year=2016,
+            website_url='https://www.technova.example',
+            career_email='jobs@technova.example',
+            skills=[skills['Python'], skills['Java'], skills['SQL']],
+            jobs=[JobPosting(title='Werkstudent Softwareentwicklung', work_model='Hybrid', hours_max=20, apply_url='https://www.technova.example/jobs', skills=[skills['Python'], skills['SQL']])],
+        ))
+        db.session.add(Company(
+            name='Datenwerk AG',
+            description='Datenanalyse und Business Intelligence für den Handel',
+            industry='IT',
+            location='Hamburg',
+            size='250-999',
+            founded_year=2009,
+            website_url='https://www.datenwerk.example',
+            career_email='karriere@datenwerk.example',
+            skills=[skills['Python'], skills['SQL'], skills['Excel']],
+            jobs=[JobPosting(title='Werkstudent Data Analytics', work_model='Vor Ort', hours_max=16, apply_url='https://www.datenwerk.example/jobs', skills=[skills['Python'], skills['SQL'], skills['Excel']])],
+        ))
+        db.session.add(Company(
+            name='Kreativhafen GmbH',
+            description='Digitalagentur für Online-Marketing und Social Media',
+            industry='Marketing',
+            location='Berlin',
+            size='1-9',
+            founded_year=2020,
+            website_url='https://www.kreativhafen.example',
+            career_email='jobs@kreativhafen.example',
+            skills=[skills['Marketing'], skills['Excel']],
+        ))
+        db.session.add(Company(
+            name='FinTrust Solutions GmbH',
+            description='Software für Buchhaltung und Finanzplanung',
+            industry='Finanzen',
+            location='München',
+            size='50-249',
+            founded_year=2013,
+            website_url='https://www.fintrust.example',
+            career_email='jobs@fintrust.example',
+            skills=[skills['Java'], skills['SQL'], skills['Excel']],
+            jobs=[JobPosting(title='Werkstudent Java-Entwicklung', work_model='Homeoffice', hours_max=20, apply_url='https://www.fintrust.example/jobs', skills=[skills['Java'], skills['SQL']])],
+        ))
+        db.session.commit()
+    click.echo('Testdaten angelegt.')
+
+
+app.cli.add_command(seed)
