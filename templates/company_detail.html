@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>{{ company.name }}</h1>
+
+<div class="card">
+  <div class="card-body">
+    <h2 class="h5">Fakten zum Unternehmen</h2>
+    <p>{{ company.description or 'Keine Beschreibung vorhanden.' }}</p>
+    <p>
+      Branche: {{ company.industry or 'keine Angabe' }}<br>
+      Standort: {{ company.location or 'keine Angabe' }}<br>
+      Mitarbeitende: {{ company.size or 'keine Angabe' }}<br>
+      Gegründet: {{ company.founded_year or 'keine Angabe' }}
+    </p>
+    <h3 class="h6">Schlagwörter des Unternehmens</h3>
+    {% for skill in company.skills %}
+      <span class="badge rounded-pill text-bg-dark">{{ skill.name }}</span>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="card mt-4">
+  <div class="card-body">
+    <h2 class="h5">Offene Werkstudentenstellen</h2>
+    {% for job in company.jobs %}
+      <div class="border rounded p-3 mb-3">
+        <h3 class="h6">{{ job.title }}</h3>
+        <p>
+          {% if job.hours_max %}bis {{ job.hours_max }} Std./Woche | {% endif %}
+          {% if job.work_model %}{{ job.work_model }} | {% endif %}
+          {{ company.location }}
+        </p>
+        <a href="{{ job.apply_url }}" target="_blank">Zur Bewerbung auf der Website →</a>
+      </div>
+    {% else %}
+      <p class="text-primary fw-semibold">Aktuell keine Werkstudentenstelle ausgeschrieben</p>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="card mt-4">
+  <div class="card-body">
+    <h2 class="h5">Kontakt</h2>
+    <p>
+      Karriere-Mail<br>
+      {% if company.career_email %}
+      <a href="mailto:{{ company.career_email }}">{{ company.career_email }}</a>
+      {% else %}
+      keine Angabe
+      {% endif %}
+    </p>
+    <p>
+      Initiativbewerbung<br>
+      <a href="{{ company.website_url }}" target="_blank">{{ company.website_url }}</a>
+    </p>
+  </div>
+</div>
+{% endblock %}
