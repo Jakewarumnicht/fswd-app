@@ -29,13 +29,9 @@ app.register_blueprint(company_bp)
 # This function helps to get the acitve student's skills.
 
 def _get_current_student_skills():
-    # Testing shortcut
-    query_skills = request.args.getlist("skill")
-    if query_skills:
-        return query_skills
-
-    # Default demo skills while atuthenfication is not yet integrated
-    return ["Python", "Datenanalyse", "Datenbanken"]
+    if current_user.is_authenticated:
+        return[skill.name for skill in current_user_skills]
+    return[]
 
 # Redirect root URL to /entdecken
 @app.route("/")
@@ -45,6 +41,7 @@ def index():
 
 # Discovery & search page: filters companies from SQLite and ranks them by match socre
 @app.route("/entdecken")
+@login_required
 def discover():
     # Read optional Get filter parameters from the url
     search_query = request.args.get("q", "").strip()
@@ -124,6 +121,7 @@ def discover():
 
 # Company detail page. 
 @app.route("/companies/<int:company_id>")
+@login_required
 def company_detail(company_id):
     # Fetch company primary key. Return 404 Not Found if ID does not exist
     company = db.session.get(Company, company_id)
@@ -133,10 +131,10 @@ def company_detail(company_id):
     student_skills = _get_current_student_skills()
 
     # Overall match score + matched/missing skills for the company
-    company_match = calculate_match(student_skills, company_skills)
+    company_match = calculate_match(student_skills, company.skills)
 
     # Individual match score for each active working-student position
-    ranked_jobs = ranked_jobs(company.jobs, student_skills)
+    ranked_jobs = rank_jobs(company.jobs, student_skills)
 
     return render_template(
         "company_detail.html",
