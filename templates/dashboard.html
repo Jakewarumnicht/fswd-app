@@ -3,33 +3,6 @@
 {% block title %}Dashboard – Uni2Work{% endblock %}
 
 {% block content %}
-<div class="container-fluid">
-  <div class="row">
-
-{# ================= left sidebar ================= #}
-<aside class="col-12 col-md-3 col-lg-2 u2w-sidebar d-flex flex-column justify-content-between p-3">
-      <div>
-        <a href="{{ url_for('dashboard') }}" class="d-block fs-4 fw-bold text-primary text-decoration-none mb-4 px-2">
-          Uni2Work
-        </a>
-
-        {# Navigation: "Dashboard" is active here #}
-       <nav class="d-flex flex-column gap-1">
-       <a href="{{ url_for('dashboard') }}" class="u2w-nav-link active">Dashboard</a>
-       <a href="{{ url_for('discover') }}" class="u2w-nav-link">Entdecken</a>
-       <a href="{{ url_for('bookmarks') }}" class="u2w-nav-link">Merkliste</a>
-       <a href="{{ url_for('profile') }}" class="u2w-nav-link">Mein Profil</a>
-       </nav>
-      </div>
-
-      <div class="d-flex align-items-center gap-2 pt-3 mt-4 border-top border-primary-subtle px-1">
-        <div class="u2w-avatar">MM</div>
-        <div class="lh-sm">
-          <div class="fw-semibold small">Max Mustermann</div>
-          <div class="text-muted" style="font-size: 0.78rem;">HWR Berlin</div>
-        </div>
-      </div>
-    </aside>
 
 {# =================  main content area ================= #}
 <main class="col-12 col-md-9 col-lg-10 p-4 p-lg-5">
@@ -141,10 +114,6 @@
           </div>
         {% endfor %}
       </div>
-
-    </main>
-  </div>
-</div>
 {% endblock %}    
 
 
