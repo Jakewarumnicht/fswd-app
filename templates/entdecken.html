@@ -102,11 +102,9 @@ Connects to:
             </select>
           </div>
 
-          {# Work model dropdown #}
-          <div class="col-12 col-sm-6 col-lg-3">
-            <label for="work_model" class="form-label small fw-semibold text-muted">
-              Arbeitsmodell
-            </label>
+{# Work model dropdown #}
+<div class="col-12 col-sm-6 col-lg-3">
+            <label for="work_model" class="form-label small fw-semibold text-muted">Arbeitsmodell</label>
             <select id="work_model" name="work_model" class="form-select">
               <option value="">Alle Arbeitsmodelle</option>
               {% for model in work_models %}
@@ -136,14 +134,10 @@ Connects to:
 
         </div>
 
-        {# Submit and reset buttons #}
-        <div class="d-flex flex-wrap gap-2 mt-3 pt-3 border-top">
-          <button type="submit" class="btn btn-primary px-4">
-            Filter anwenden
-          </button>
-          <a href="{{ url_for('discover') }}" class="btn btn-outline-secondary">
-            Zurücksetzen
-          </a>
+{# submit and reset buttons #}      
+<div class="d-flex flex-wrap justify-content-end gap-2 mt-3 pt-3 border-top">
+          <button type="submit" class="btn btn-primary px-4">Filter anwenden</button>
+          <a href="{{ url_for('discover') }}" class="btn btn-outline-secondary">Zurücksetzen</a>
         </div>
       </form>
 
