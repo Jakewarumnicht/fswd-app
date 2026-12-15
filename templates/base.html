@@ -10,7 +10,32 @@
     {% set show_sidebar = current.user.is_authenticated and current_user.role and current_user.role.name == 'student' %}
 
     {% if show_sidebar %}
-    
+      <div class="container-fluid">
+        <div class="row">
+          {# Shared sidebar using pure Bootstrap 5 #}
+          <aside class="col-12 col-md-3 col-lg-2 bg-primary-subtle border-end min-vh-100 d-flex flex-column justify-content-between p-3">
+            <div>
+              <a href="{{ url_for('dashboard') }}" class="d-block fs-4 fw-bold text-primary text-decoration-none mb-4 px-2">
+                Uni2Work
+              </a>
+
+              <nav class="nav nav-pills flex-column gap-1">
+                <a href="{{ url_for('dashboard') }}" class="nav-link {% if request.endpoint == 'dashboard' %}active{% else %}text-dark{% endif %}">
+                  Dashboard
+                </a>
+                <a href="{{ url_for('discover') }}" class="nav-link {% if request.endpoint in ['discover', 'company_detail'] %}active{% else %}text-dark{% endif %}">
+                  Entdecken
+                </a>
+                <a href="{{ url_for('bookmarks') }}" class="nav-link {% if request.endpoint == 'bookmarks' %}active{% else %}text-dark{% endif %}">
+                  Merkliste
+                </a>
+                <a href="{{ url_for('profile') }}" class="nav-link {% if request.endpoint in ['profile', 'edit_profile'] %}active{% else %}text-dark{% endif %}">
+                  Mein Profil
+                  
+            </div>
+          </aside>
+        </div>
+      </div>
 
 
     <main class="container py-4">{% block content %}{% endblock %}</main>
