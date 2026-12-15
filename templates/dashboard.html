@@ -14,12 +14,12 @@
         </a>
 
         {# Navigation: "Dashboard" is active here #}
-        <nav class="d-flex flex-column gap-1">
-          <a href="{{ url_for('dashboard') }}" class="u2w-nav-link active">Dashboard</a>
-          <a href="{{ url_for('discover') }}" class="u2w-nav-link">Entdecken</a>
-          <a href="#" class="u2w-nav-link">Merkliste</a>
-          <a href="#" class="u2w-nav-link">Mein Profil</a>
-        </nav>
+       <nav class="d-flex flex-column gap-1">
+       <a href="{{ url_for('dashboard') }}" class="u2w-nav-link active">Dashboard</a>
+       <a href="{{ url_for('discover') }}" class="u2w-nav-link">Entdecken</a>
+       <a href="{{ url_for('bookmarks') }}" class="u2w-nav-link">Merkliste</a>
+       <a href="{{ url_for('profile') }}" class="u2w-nav-link">Mein Profil</a>
+       </nav>
       </div>
 
       <div class="d-flex align-items-center gap-2 pt-3 mt-4 border-top border-primary-subtle px-1">
