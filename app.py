@@ -9,7 +9,7 @@ app = Flask(__name__)
 @app.route("/")
 def index():
 
-    # Admins go to their user overview ans students to the dashboard
+    # Admins go to their user overview
     if current_user.is_authenticated and current_user.role.name == 'admin':
    
         return redirect(url_for('admin_users'))
