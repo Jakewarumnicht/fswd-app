@@ -7,6 +7,7 @@ from functools import wraps
 app = Flask(__name__)
 
 
+<<<<<<< app.py
 @app.route("/")
 def index():
     return redirect(url_for("dashboard"))
@@ -16,35 +17,9 @@ def bookmarks():
     user_id = 1
     bookmarks = Bookmark.query.filter_by(user_id=user_id).all()
     return render_template("bookmarks.html", bookmarks=bookmarks)
+=======
+>>>>>>> jonas.py
 
-@app.route("/bookmarks/delete/<int:bookmark_id>", methods=["POST"])
-def remove_bookmark(bookmark_id):
-    bookmark = Bookmark.query.get_or_404(bookmark_id)
-    db.session.delete(bookmark)
-    db.session.commit()
-    return redirect(url_for("bookmarks"))
-    
-@app.route("/bookmarks/status/<int:bookmark_id>", methods=["POST"])
-def change_status(bookmark_id):
-    bookmark = Bookmark.query.get_or_404(bookmark_id)
-    bookmark.status = request.form["status"]
-    db.session.commit()
-    return redirect(url_for("bookmarks"))
-
-@app.route("/bookmarks/note/<int:bookmark_id>", methods=["POST"])
-def change_note(bookmark_id):
-    bookmark = Bookmark.query.get_or_404(bookmark_id)
-    bookmark.note = request.form["note"]
-    db.session.commit()
-    return redirect(url_for("bookmarks"))
-
-@app.route("/bookmarks/add/<int:job_id>", methods=["POST"])
-def save_bookmark(job_id):
-    user_id = 1
-    bookmark = Bookmark(user_id=user_id, job_id=job_id)
-    db.session.add(bookmark)
-    db.session.commit()
-    return redirect(url_for("bookmarks"))
 # Basic configuration
 app.config.from_mapping(
     SECRET_KEY='secret_key_just_for_dev_enviroment',
@@ -89,12 +64,14 @@ def logout():
     logout_user()
     return redirect(url_for('login'))
 
-# Shows the registration form, study programs and skills come from the database
+# Shows the registration form, study programs  come from the database
 @app.route('/register', methods=['GET', 'POST'])
 def register():
+    # Logged-in users don't need to register again
+    if current_user.is_authenticated:
+        return redirect(url_for('index'))
     form = RegistrationForm()
     form.study_program.choices = [(p.id, p.name) for p in db.session.execute(db.select(StudyProgram)).scalars()]
-    form.skills.choices = [(s.id, s.name) for s in db.session.execute(db.select(Skill)).scalars()]
 
     if form.validate_on_submit(): 
 
@@ -106,9 +83,8 @@ def register():
         
         # Creates the new student with the data from the form
         student_role = db.session.execute(db.select(Role).where(Role.name == 'student')).scalar_one()
-        user = User(email=form.email.data, semester=form.semester.data, study_program_id=form.study_program.data, role=student_role)
+        user = User(email=form.email.data, name=form.name.data, semester=form.semester.data, study_program_id=form.study_program.data, role=student_role)
         user.set_password(form.password.data)
-        user.skills = [db.session.get(Skill, skill_id) for skill_id in form.skills.data]
         db.session.add(user)
         db.session.commit()
         return redirect(url_for('login'))
@@ -120,6 +96,9 @@ def register():
 # Shows the login form and logs the user in if email and password are correct
 @app.route('/login', methods=['GET', 'POST'])
 def login():
+    # Logged in users don't need to log in again
+    if current_user.is_authenticated:
+        return redirect(url_for('index'))
     form = LoginForm()
 
     if form.validate_on_submit():
@@ -315,3 +294,38 @@ def company_detail(company_id):
 # REST-API (JSON) anmelden
 from api import api_bp
 app.register_blueprint(api_bp)
+
+@app.route("/bookmarks")
+def bookmarks():
+    user_id = 1
+    bookmarks = Bookmark.query.filter_by(user_id=user_id).all()
+    return render_template("bookmarks.html", bookmarks=bookmarks)
+
+@app.route("/bookmarks/delete/<int:bookmark_id>", methods=["POST"])
+def remove_bookmark(bookmark_id):
+    bookmark = Bookmark.query.get_or_404(bookmark_id)
+    db.session.delete(bookmark)
+    db.session.commit()
+    return redirect(url_for("bookmarks"))
+    
+@app.route("/bookmarks/status/<int:bookmark_id>", methods=["POST"])
+def change_status(bookmark_id):
+    bookmark = Bookmark.query.get_or_404(bookmark_id)
+    bookmark.status = request.form["status"]
+    db.session.commit()
+    return redirect(url_for("bookmarks"))
+
+@app.route("/bookmarks/note/<int:bookmark_id>", methods=["POST"])
+def change_note(bookmark_id):
+    bookmark = Bookmark.query.get_or_404(bookmark_id)
+    bookmark.note = request.form["note"]
+    db.session.commit()
+    return redirect(url_for("bookmarks"))
+
+@app.route("/bookmarks/add/<int:job_id>", methods=["POST"])
+def save_bookmark(job_id):
+    user_id = 1
+    bookmark = Bookmark(user_id=user_id, job_id=job_id)
+    db.session.add(bookmark)
+    db.session.commit()
+    return redirect(url_for("bookmarks"))
