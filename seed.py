@@ -7,7 +7,22 @@ from db import db, Skill, Company, JobPosting, StudyProgram, Role, User
 def seed():
     with app.app_context():
         skills = {}
-        for name in ['Python', 'Java', 'SQL', 'Marketing', 'Excel']:
+        for name in [
+            # Programmierung und Softwareentwicklung
+            'Python', 'Java', 'JavaScript', 'TypeScript', 'HTML', 'React', 'Angular', 'Docker', 'Kotlin',
+            # Daten und Analyse
+            'SQL', 'Power BI', 'Tableau', 'Datenanalyse', 'Statistik', 'Machine Learning', 'Datenbank',
+            # Business und Wirtschaft
+            'Controlling', 'Buchhaltung', 'Rechnungswesen', 'Projektmanagement', 'Prozessmanagement', 'Vertrieb', 'Personalmanagement', 'Recruiting',
+            # Marketing und Design
+            'Marketing', 'Online-Marketing', 'Social Media', 'Content', 'Suchmaschinenoptimierung', 'SEO', 'Google Analytics', 'Figma', 'Canva',
+            # Office
+            'Excel', 'PowerPoint', 'Microsoft Word', 'Microsoft 365',
+            # Soft Skills
+            'Teamfähig', 'Kommunikation', 'Selbstständig', 'Eigeninitiative', 'Analytisch', 'Zuverlässig', 'Strukturiert',
+            # Sprachen
+            'Englisch', 'Französisch', 'Spanisch',
+        ]:
             skills[name] = Skill(name=name)
             db.session.add(skills[name])
           
@@ -62,7 +77,26 @@ def seed():
         
         # Study programs, roles and test users for login and registration
         programs = {}
-        for name in ['Wirtschaftsinformatik', 'Informatik', 'BWL', 'Wirtschaftsingenieurwesen']:
+        for name in [
+            # Wirtschaft
+            'BWL', 'VWL', 'Wirtschaftswissenschaften', 'International Business', 'Wirtschaftspsychologie', 'Wirtschaftsinformatik', 'Wirtschaftsingenieurwesen',
+            # Informatik und IT
+            'Informatik', 'Angewandte Informatik', 'Medieninformatik', 'Data Science', 'IT-Sicherheit',
+            # Ingenieurwesen und Technik
+            'Maschinenbau', 'Elektrotechnik', 'Mechatronik', 'Bauingenieurwesen', 'Fahrzeugtechnik', 'Umwelttechnik', 'Architektur',
+            # Naturwissenschaften und Mathematik
+            'Mathematik', 'Statistik', 'Physik', 'Chemie', 'Biologie', 'Biotechnologie',
+            # Medien und Kommunikation
+            'Medienwissenschaften', 'Kommunikationswissenschaften', 'Medienmanagement', 'Kommunikationsdesign', 'Journalismus',
+            # Sozial- und Geisteswissenschaften
+            'Psychologie', 'Soziologie', 'Politikwissenschaften', 'Erziehungswissenschaften', 'Soziale Arbeit',
+            # Recht
+            'Rechtswissenschaften', 'Wirtschaftsrecht',
+            # Gesundheit
+            'Medizin', 'Gesundheitsmanagement', 'Gesundheitswissenschaften',
+            # Sonstiges
+            'Sonstiges',
+        ]:
             programs[name] = StudyProgram(name=name)
             db.session.add(programs[name])
 

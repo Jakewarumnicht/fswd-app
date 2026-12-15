@@ -29,8 +29,11 @@
 
 ---
 
-## [Raw Material]
+## Raw Material
 
-[List / link / paste any material that you created or referenced while working on the **Design Challenge** definition.
+[Umfrage1&2](material/Frage1&2.jpg)
+[Umfrage3&4](material/Frage3&4.jpg)
+[Umfrage5&6](material/Frage5&6.jpg)
+[Umfrage7&8](material/Frage7&8.jpg)
+[Umfrage9](material/Frage9.jpg)
 
-Ideally, put any material that you created or collected in the folder `📁 docs/product-discovery/material/01-dc/` (e.g., a scribble as .png image file), and link it on this page.]
