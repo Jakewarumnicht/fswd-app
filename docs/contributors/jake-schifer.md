@@ -17,7 +17,7 @@ Technisch möchte ich das Zusammenspiel unseres Stacks, also Datenbanken, Backen
 
 ## Eidesstattliche Erklärung
 
-**[Jake Kim, Matrikelnr.: 77207477344]**
+**[Jake Schifer, Matrikelnr.: 77207477344]**
 
 Ich erkläre an Eides statt:
 
