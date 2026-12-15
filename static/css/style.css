@@ -41,3 +41,7 @@ a {
 a:hover {
   color: #0d5aa7;
 }
+/* Gray subtitle under a heading */
+.u2w-subtitle {
+  color: #6b7280;
+}
