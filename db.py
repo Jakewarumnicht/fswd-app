@@ -1,8 +1,10 @@
 from datetime import datetime, timezone
 import click
-from flask_sqlalchemy import SQLAlchemy
-from app import app
-
+from flask_sqlalchemy import SQLAlchemy   
+from flask_login import UserMixin          #Login-Funktionen für User
+from app import app   
+from werkzeug.security import generate_password_hash, check_password_hash
+ 
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///uni2work.sqlite'
 
 db = SQLAlchemy()
@@ -19,6 +21,7 @@ class StudyProgram(db.Model):
     id = db.Column(db.Integer, primary_key=True, index=True)
     name = db.Column(db.String, nullable=False)
     skills = db.relationship('Skill', secondary='study_program_skill', back_populates='study_programs')
+    users = db.relationship('User', back_populates='study_program')
 
 #Skill table
 class Skill(db.Model):
@@ -28,6 +31,7 @@ class Skill(db.Model):
     study_programs = db.relationship(StudyProgram, secondary='study_program_skill', back_populates='skills')
     companies = db.relationship('Company', secondary='company_skill', back_populates='skills')
     jobs = db.relationship('JobPosting', secondary='job_skill', back_populates='skills')
+    users = db.relationship('User', secondary='user_skill', back_populates='skills')
 
 
 #Company table(Automatisch importierte Unternehmensdaten)
@@ -91,9 +95,51 @@ class JobPosting(db.Model):
             'is_active': self.is_active,
             'skills': [skill.name for skill in self.skills],
         }
+    
+# ==========================================
+# Role, User (Authentication)
+# ==========================================
 
+ # User roles (z.b. student) used for access control
+class Role(db.Model):
+    __tablename__ = 'role'
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String, nullable=False, unique=True)
+    users = db.relationship('User', back_populates='role')
 
+# Registered users of the platform, UserMixin adds the login functions
+class User(UserMixin, db.Model):
+    __tablename__ = 'user'
+    id = db.Column(db.Integer, primary_key=True)
+    email = db.Column(db.String, nullable=False, unique=True)
+    name = db.Column(db.String, nullable=False)
+    password_hash = db.Column(db.String, nullable=False)
+    semester = db.Column(db.Integer)  # current semester of the student
+    role_id = db.Column(db.Integer, db.ForeignKey('role.id'), nullable=False)
+    role = db.relationship('Role', back_populates='users')
+    study_program_id = db.Column(db.Integer, db.ForeignKey('study_program.id'))
+    study_program = db.relationship('StudyProgram', back_populates='users')
+    skills = db.relationship('Skill', secondary='user_skill', back_populates='users')
 
+    def set_password(self, password):
+        # Saves only the hash, never the plain password
+        self.password_hash = generate_password_hash(password)
+
+    def check_password(self, password):
+        # Compares the entered password with the saved hash (True or False)
+        return check_password_hash(self.password_hash, password)
+
+# Bookmark (Merkliste für interessante Stellen)
+class Bookmark(db.Model):
+    __tablename__ = 'bookmark'
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, nullable=False)
+    job_id = db.Column(db.Integer, db.ForeignKey('job_posting.id'), nullable=False)
+    status = db.Column(db.String, default='gemerkt')
+    note = db.Column(db.Text)
+    created_at = db.Column(db.DateTime, default=datetime.now)
+ 
 # ==========================================
 # Join Table
 # ==========================================
@@ -117,6 +163,13 @@ job_skill = db.Table(
 )
 
 
+
+# Skills a student selected in the profile (n:m between User and Skill)
+user_skill = db.Table(
+    'user_skill',
+    db.Column('user_id', db.Integer, db.ForeignKey('user.id'), primary_key=True),
+    db.Column('skill_id', db.Integer, db.ForeignKey('skill.id'), primary_key=True)
+)
 
 @click.command('init-db')
 def init():

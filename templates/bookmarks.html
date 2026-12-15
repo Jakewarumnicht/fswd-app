@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Merkliste{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4">Meine Merkliste</h1>
+
+{% for bookmark in bookmarks %}
+
+<div class="card mb-4">
+  <div class="card-body">
+
+    <h5 class="card-title">Stelle {{ bookmark.job_id }}</h5>
+
+    <p class="card-text">
+      <strong>Status:</strong> {{ bookmark.status }}
+    </p>
+
+    <form action="{{ url_for('change_status', bookmark_id=bookmark.id) }}"
+          method="POST"
+          class="mb-3">
+
+      <label class="form-label">Status ändern</label>
+
+      <select name="status" class="form-select mb-2">
+
+        <option value="gemerkt"
+          {% if bookmark.status == 'gemerkt' %}selected{% endif %}>
+          Gemerkt
+        </option>
+
+        <option value="beworben"
+          {% if bookmark.status == 'beworben' %}selected{% endif %}>
+          Beworben
+        </option>
+
+        <option value="interview"
+          {% if bookmark.status == 'interview' %}selected{% endif %}>
+          Interview
+        </option>
+
+        <option value="abgelehnt"
+          {% if bookmark.status == 'abgelehnt' %}selected{% endif %}>
+          Abgelehnt
+        </option>
+
+      </select>
+
+      <button type="submit" class="btn btn-primary">
+        Status speichern
+      </button>
+
+    </form>
+
+    <form action="{{ url_for('change_note', bookmark_id=bookmark.id) }}"
+          method="POST"
+          class="mb-3">
+
+      <label class="form-label">Notiz</label>
+
+      <input
+        type="text"
+        name="note"
+        class="form-control mb-2"
+        value="{{ bookmark.note or '' }}"
+        placeholder="Eigene Notiz">
+
+      <button type="submit" class="btn btn-secondary">
+        Notiz speichern
+      </button>
+
+    </form>
+
+    <form action="{{ url_for('remove_bookmark', bookmark_id=bookmark.id) }}"
+          method="POST">
+
+      <button type="submit" class="btn btn-outline-danger">
+        Löschen
+      </button>
+
+    </form>
+
+  </div>
+</div>
+
+{% else %}
+
+<div class="alert alert-light border">
+  Du hast noch keine Stellen gespeichert.
+</div>
+
+{% endfor %}
+
+{% endblock %}
