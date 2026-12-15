@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}Kein Zugriff{% endblock %}
+
+{% block content %}
+  <h1>Kein Zugriff</h1>
+  <p class="u2w-subtitle">Für diese Seite hast du leider keine Berechtigung.</p>
+  <a href="{{ url_for('index') }}" class="btn btn-primary">Zur Startseite</a>
+{% endblock %}
