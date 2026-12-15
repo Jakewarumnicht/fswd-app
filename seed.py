@@ -77,7 +77,26 @@ def seed():
         
         # Study programs, roles and test users for login and registration
         programs = {}
-        for name in ['Wirtschaftsinformatik', 'Informatik', 'BWL', 'Wirtschaftsingenieurwesen']:
+        for name in [
+            # Wirtschaft
+            'BWL', 'VWL', 'Wirtschaftswissenschaften', 'International Business', 'Wirtschaftspsychologie', 'Wirtschaftsinformatik', 'Wirtschaftsingenieurwesen',
+            # Informatik und IT
+            'Informatik', 'Angewandte Informatik', 'Medieninformatik', 'Data Science', 'IT-Sicherheit',
+            # Ingenieurwesen und Technik
+            'Maschinenbau', 'Elektrotechnik', 'Mechatronik', 'Bauingenieurwesen', 'Fahrzeugtechnik', 'Umwelttechnik', 'Architektur',
+            # Naturwissenschaften und Mathematik
+            'Mathematik', 'Statistik', 'Physik', 'Chemie', 'Biologie', 'Biotechnologie',
+            # Medien und Kommunikation
+            'Medienwissenschaften', 'Kommunikationswissenschaften', 'Medienmanagement', 'Kommunikationsdesign', 'Journalismus',
+            # Sozial- und Geisteswissenschaften
+            'Psychologie', 'Soziologie', 'Politikwissenschaften', 'Erziehungswissenschaften', 'Soziale Arbeit',
+            # Recht
+            'Rechtswissenschaften', 'Wirtschaftsrecht',
+            # Gesundheit
+            'Medizin', 'Gesundheitsmanagement', 'Gesundheitswissenschaften',
+            # Sonstiges
+            'Sonstiges',
+        ]:
             programs[name] = StudyProgram(name=name)
             db.session.add(programs[name])
 
