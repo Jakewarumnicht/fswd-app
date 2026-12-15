@@ -6,7 +6,9 @@ from functools import wraps
 # Initialze the Flask web application
 app = Flask(__name__)
 
-
+@app.route("/")
+def index():
+    return redirect(url_for("dashboard"))
 
 # Basic configuration
 app.config.from_mapping(
