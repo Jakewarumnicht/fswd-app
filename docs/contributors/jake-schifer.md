@@ -37,7 +37,7 @@ Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-
 
 ## Vertical Feature Ownership
 
-[First, briefly describe the vertical feature(s) that you owned.
+Ich habe mich um das Matching-System sowie die Dashboard- und Entdecken-Seite von Uni2Work gekümmert. Damit Studierende nicht jede Unternehmensseite einzeln durchsuchen müssen, vergleicht die App die im Profil ausgewählten Schlagwörter automatisch mit den Schlagwörtern der Unternehmen und Werkstudentenstellen und berechnet daraus einen Match-Wert in Prozent. Dafür habe ich die Matching-Logik in `matching.py` geschrieben. Sie ermittelt nicht nur den Prozentwert, sondern auch, welche Schlagwörter schon passen und welche noch fehlen, und sortiert Unternehmen sowie Stellen so, dass die besten Treffer immer ganz oben stehen. Direkt nach dem Login landen Studierende auf dem Dashboard (`/dashboard`), wo sie ihre wichtigsten Zahlen und die Top-5-Empfehlungen sehen. Auf der Entdecken-Seite (`/entdecken`) lassen sich alle Unternehmen zusätzlich nach Freitext, Branche, Standort, Unternehmensgröße, Arbeitsmodell und über die Checkbox „Nur Unternehmen, die zu meinem Profil passen“ filtern. Über die Unternehmenskarten gelangt man direkt zur Profilseite des Unternehmens oder kann eine Stelle über den „Merken“-Button in der Merkliste speichern.
 
 Next, provide a **step-by-step walkthrough** of owned vertical feature(s) that examiner can follow in app. Ensure this matches actually implemented functionality.
 
