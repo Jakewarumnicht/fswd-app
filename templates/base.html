@@ -35,6 +35,13 @@
                   Mein Profil
                 </a>
               </nav>
+
+                 <div class="border-top pt-3 px-2">
+                 <div class="fw-semibold">{{ current_user.name }}</div>
+                 <div class="small text-secondary mb-2">{{ current_user.study_program.name }}</div>
+                <a href="{{ url_for('logout') }}" class="btn btn-outline-dark btn-sm">Abmelden</a>
+            </div>
+            
             </aside>
 
             <main class="col-12 col-md-9 col-lg-10 p-4 p-lg-5">
