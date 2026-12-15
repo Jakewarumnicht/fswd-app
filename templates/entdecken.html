@@ -1,0 +1,251 @@
+{#
+Purpose: Company discovery, search and skill matching page
+Connecs to:
+    - templates/base.html
+    - static/css/
+    - app.py 
+#}
+
+
+{# Inherit the base HTML document (<head>, Boostrap CSS, <body>) from base.html #}
+{% extends "base.html" %}
+
+{# Override the browser tab title defined in base.html #}
+{% block title %}Entdecken - Uni2Work {% endblock %}
+
+{# Override the extra_css block from base.html so this page loads entdecken.css 
+instead of sign-in.css #}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/entdecken.css') }}">
+{% endblock %}
+
+{# Everything inside this block is injected into {% block content %} in base.html #}
+{% block content %}
+{# Bootstrap fluid container + row creates the 12-column responsive page grid #}
+<div class="container-fluid">
+  <div class="row">
+
+
+
+  {# ============ Left navigation sidebar ============ #}
+
+  <aside class="col-12 col-md-3 col-lg-2 u2w-sidebar d-flex flex-column justify-content-between p-3">
+      <div>
+        {# Brand logo linking back to the discover() route in app.py #}
+        <a href="{{ url_for('discover') }}" class="d-block fs-4 fw-bold text-primary text-decoration-none mb-4 px-2">
+          Uni2Work
+        </a>
+
+    {# Vertical navigation links; "Entdecken" gets the .active highlight class. #}
+    <nav class="d-flex flex-column gap-1">
+          <a href="#" class="u2w-nav-link">Dashboard</a>
+          <a href="{{ url_for('discover') }}" class="u2w-nav-link active">Entdecken</a>
+          <a href="#" class="u2w-nav-link">Merkliste</a>
+          <a href="#" class="u2w-nav-link">Mein Profil</a>
+        </nav>
+      </div>  
+
+    {# Demo student badge pinned to the bottom of the sidebar until login is connected #}
+      <div class="d-flex align-items-center gap-2 pt-3 mt-4 border-top border-primary-subtle px-1">
+        <div class="u2w-avatar">MM</div>
+        <div class="lh-sm">
+          <div class="fw-semibold small">Max Mustermann</div>
+          <div class="text-muted" style="font-size: 0.78rem;">HWR Berlin</div>
+        </div>
+      </div>
+    </aside>
+ 
+ {# ============  Main content area ============ #}
+<main class="col-12 col-md-9 col-lg10 p-4 p-lg-5">
+
+    {# ------ Page Header & Active Profile Skills ------ #}
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-4">
+        <div>
+          <h1 class="h2 fw-bold mb-1">Entdecken</h1>
+          <p class="text-muted mb-2">
+            Finde passende Unternehmen und Werkstudentenstellen basierend auf deinen Schlagwörtern.
+          </p>
+
+    {# Display the student's active skills passed from _get_current_student_skills()
+             so the user knows which keywords drive the match percentages #}
+          <div class="d-flex flex-wrap align-items-center gap-1">
+            <span class="small text-muted me-1">Aktive Profil-Skills:</span>
+            {% for skill in student_skills %}
+              <span class="u2w-info-pill">{{ skill }}</span>
+            {% endfor %}
+          </div>
+        </div>
+
+    {# Jinja2 length filter counts how many comapnies are in ranked_companies #}
+    <span class="text-muted small fw-semiblod">
+    {{ ranked_companies|length }} Unternehmen gefunden
+    </span>
+</div>
+ 
+
+{# ------ Search & Filter Form: GET Request -> app.py discover ------ #}
+<form method="GET" action="{{ url_for('discover') }}" class="u2w-card p-4 mb-4 shadow-sm">
+ <div class="row g-3">
+          {# Free-text search box #}
+          <div class="col-12 col-lg-6">
+            <label for="q" class="form-label small fw-semibold text-muted">Unternehmen oder Schlagwort suchen</label>
+            <input
+              type="text"
+              id="q"
+              name="q"
+              class="form-control"
+              placeholder="z. B. TechSolutions, Cloud, Logistik..."
+              value="{{ filters.q }}"
+            >
+          </div> 
+
+{# Industry dropdown #}
+<div class="col-12 col-sm-6 col-lg-3">
+            <label for="industry" class="form-label small fw-semibold text-muted">Branche</label>
+            <select id="industry" name="industry" class="form-select">
+              <option value="">Alle Branchen</option>
+              {% for industry in industries %}
+                <option value="{{ industry }}" {% if filters.industry == industry %}selected{% endif %}>
+                  {{ industry }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
+
+{# Location dropdown #}
+<div class="col-12 col-sm-6 col-lg-3">
+            <label for="location" class="form-label small fw-semibold text-muted">Standort</label>
+            <select id="location" name="location" class="form-select">
+              <option value="">Alle Standorte</option>
+              {% for location in locations %}
+                <option value="{{ location }}" {% if filters.location == location %}selected{% endif %}>
+                  {{ location }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+{# Company size dropdown #}
+<div class="col-12 col-sm-6 col-lg-3">
+    <label for="size" class="form-label small fw.semibold text-muted">Unternehmensgröße</label>
+    <select id="size" name="size" class="form-select">
+              <option value="">Alle Größen</option>
+              {% for size in sizes %}
+                <option value="{{ size }}" {% if filters.size == size %}selected{% endif %}>
+                  {{ size }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
+</div>
+
+{# Work model dropdown #}
+<div class="col-12 col-sm-6 col-lg-3">
+            <label for="work_model" class="form-label small fw-semibold text-muted">Arbeitsmodell</label>
+            <select id="work_model" name="work_model" class="form-select">
+              <option value="">Alle Arbeitsmodelle</option>
+              {% for model in work_models %}
+                <option value="{{ model }}" {% if filters.work_model == model %}selected{% endif %}>
+                  {{ model }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
+{# Checkbox: hide 0% matches #}
+<div class="col-12 col-lg-6 d-flex align-items-end">
+            <div class="form-check mb-2">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="only_matching"
+                name="only_matching"
+                value="1"
+                {% if filters.only_matching %}checked{% endif %}
+              >
+              <label class="form-check-label small fw-medium" for="only_matching">
+                Nur Unternehmen, die zu meinem Profil passen
+              </label>
+            </div>
+          </div>
+        </div>
+
+{# submit and reset buttons #}      
+<div class="d-flex flex-wrap gap-2 mt-3 pt-3 border-top">
+          <button type="submit" class="btn btn-primary px-4">Filter anwenden</button>
+          <a href="{{ url_for('discover') }}" class="btn btn-outline-secondary">Zurücksetzen</a>
+        </div>
+      </form>
+
+
+
+{# ------ List of Ranked Company ------ #}     
+<div class="d-flex flex-column gap-3">
+        {% for item in ranked_companies %}
+          {% set company = item.company %}
+          {% set match = item.match %}
+          
+        <article class="u2w-card p-4 shadow-sm">
+            {# Top row: company info + match & jobs pills #}
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <div>
+                <h2 class="h5 fw-bold mb-1">
+                  <a href="{{ url_for('company_detail', company_id=company.id) }}" class="text-dark text-decoration-none">
+                    {{ company.name }}
+                  </a>
+                </h2>
+                <div class="text-muted small">
+                  {{ company.industry or "Branche offen" }}
+                  &middot; {{ company.location or "Standort offen" }}
+                  {% if company.size %}&middot; {{ company.size }}{% endif %}
+                </div>
+              </div>
+
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <span class="u2w-match-pill">{{ match.score }} % Match</span>
+                <span class="u2w-info-pill">
+                  {% if item.active_jobs_count > 0 %}
+                    {{ item.active_jobs_count }} {% if item.active_jobs_count == 1 %}Stelle{% else %}Stellen{% endif %}
+                  {% else %}
+                    Initiativbewerbung
+                  {% endif %}
+                </span>
+              </div>
+            </div>
+
+             {# Short description #}
+             {% if company.description %}
+                <p class="text-secondary mb-3">{{ company.description }}</p>
+            {% endif %}
+
+            {# Bottom row: skill-tags left + detail page button #}
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pt-3 border-top">
+              <div class="d-flex flex-wrap gap-2">
+                {% for skill in company.skills %}
+                  {% if skill.name in match.matched_skills %}
+                    <span class="u2w-info-pill">{{ skill.name }}</span>
+                  {% else %}
+                    <span class="u2w-skill-pill">{{ skill.name }}</span>
+                  {% endif %}
+                {% else %}
+                  <span class="text-muted small">Keine Schlagwörter hinterlegt</span>
+                {% endfor %}
+              </div>
+
+              <a href="{{ url_for('company_detail', company_id=company.id) }}" class="btn btn-sm btn-primary px-3">
+                Unternehmensprofil &rarr;
+              </a>
+            </div>
+          </article>
+        {% else %}
+          <div class="u2w-card p-4 text-center text-muted">
+            Keine passenden Unternehmen gefunden. Setze einzelne Filter zurück, um mehr Ergebnisse zu sehen.
+          </div>
+        {% endfor %}
+      </div>
+
+    </main>
+
+
+
