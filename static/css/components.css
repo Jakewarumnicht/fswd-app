@@ -35,3 +35,53 @@
     color: #1976d2;
     font-weight: 600;
 }
+
+/* Sidebar navigation on the left side */
+.u2w-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border: 2px solid #9cc3ec;
+    border-radius: 16px;
+    padding: 24px 16px;
+    min-height: 90vh;
+}
+
+/* Logo "Uni2Work" at the top of the sidebar, the "2" is blue */
+.u2w-logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #0f1b2d;
+    text-decoration: none;
+    margin-bottom: 24px;
+}
+
+.u2w-logo span {
+    color: #1976d2;
+}
+
+/* Navigation links in the sidebar: normal, hover and active page */
+.u2w-nav-link {
+    color: #0f1b2d;
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 10px;
+}
+
+.u2w-nav-link:hover {
+    color: #1976d2;
+}
+
+.u2w-nav-link.active {
+    color: #1976d2;
+    background-color: #e7f1fb;
+    font-weight: 600;
+}
+
+/* Logged-in user at the bottom of the sidebar */
+.u2w-user {
+    margin-top: auto;
+    border-top: 1px solid #9cc3ec;
+    padding-top: 16px;
+    overflow-wrap: anywhere;
+}
