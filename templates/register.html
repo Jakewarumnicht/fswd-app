@@ -4,7 +4,17 @@
 {% block title %}Registrieren{% endblock %}
 
 {% block content %}
-  <h1>Registrieren</h1>
-  {{ render_form(form) }}
-  <p class="mt-3">Schon ein Konto? <a href="{{ url_for('login') }}">Hier einloggen</a></p>
+  <div class="u2w-auth">
+    <h1 class="u2w-title">Konto erstellen</h1>
+    <p class="u2w-subtitle text-center">
+      Lege dein Profil an und finde Werkstudentenstellen, die zu dir passen.
+    </p>
+
+    <div class="u2w-card p-4">
+      {{ render_form(form) }}
+      <p class="text-center mt-3 mb-0">
+        Schon ein Konto? <a href="{{ url_for('login') }}">Anmelden</a>
+      </p>
+    </div>
+  </div>
 {% endblock %}

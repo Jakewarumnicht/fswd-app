@@ -5,3 +5,71 @@ body {
   background-color: #ffffff;
   color: #0f1b2d;
 }
+/* Black buttons with white text like "Anmelden" */
+.btn-primary {
+  background-color: #2d2d2d;
+  border-color: #2d2d2d;
+  color: #ffffff;
+  border-radius: 10px;
+}
+
+/* Slightly lighter when the mouse is on the button */
+.btn-primary:hover {
+  background-color: #454545;
+  border-color: #454545;
+  color: #ffffff;
+}
+/* White card with a blue border, used for forms and lists */
+.u2w-card {
+  background-color: #ffffff;
+  border: 2px solid #9cc3ec;
+  border-radius: 16px;
+}
+
+/* Input fields and dropdowns with a blue border */
+.form-control,
+.form-select {
+  border: 1px solid #9cc3ec;
+  border-radius: 10px;
+}
+/* Links in the blue from our UI design */
+a {
+  color: #1976d2;
+}
+
+/* Darker blue when the mouse is on a link */
+a:hover {
+  color: #0d5aa7;
+}
+/* Gray subtitle under a heading */
+.u2w-subtitle {
+  color: #6b7280;
+}
+/* Skill checkboxes in two columns without bullet points */
+#skills {
+  list-style: none;
+  padding-left: 0;
+  columns: 2;
+}
+
+/* Small space between checkbox and text */
+#skills label {
+  margin-left: 6px;
+}
+/* Login and register page: small centered column */
+.u2w-auth {
+  max-width: 480px;
+  margin: 40px auto;
+}
+
+/* Big app name above the login form */
+.u2w-title {
+  text-align: center;
+  font-weight: 700;
+  font-size: 2.5rem;
+}
+
+/* Full width button inside the login and register form */
+.u2w-auth .btn-primary {
+  width: 100%;
+}
