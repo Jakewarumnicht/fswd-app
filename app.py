@@ -185,7 +185,7 @@ def _get_current_student_skills():
 @login_required
 @role_required("student")
 def dashboard():
-    companies = db.session.execute(db.select(Company)).scalar.all()
+    companies = db.session.execute(db.select(Company)).scalars().all()
     student_skills = _get_current_student_skills()
 
     # Reuse matching.py to get matching companies sorted by score (highest first)
