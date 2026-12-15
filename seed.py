@@ -7,7 +7,22 @@ from db import db, Skill, Company, JobPosting, StudyProgram, Role, User
 def seed():
     with app.app_context():
         skills = {}
-        for name in ['Python', 'Java', 'SQL', 'Marketing', 'Excel']:
+        for name in [
+            # Programmierung und Softwareentwicklung
+            'Python', 'Java', 'JavaScript', 'TypeScript', 'HTML', 'React', 'Angular', 'Docker', 'Kotlin',
+            # Daten und Analyse
+            'SQL', 'Power BI', 'Tableau', 'Datenanalyse', 'Statistik', 'Machine Learning', 'Datenbank',
+            # Business und Wirtschaft
+            'Controlling', 'Buchhaltung', 'Rechnungswesen', 'Projektmanagement', 'Prozessmanagement', 'Vertrieb', 'Personalmanagement', 'Recruiting',
+            # Marketing und Design
+            'Marketing', 'Online-Marketing', 'Social Media', 'Content', 'Suchmaschinenoptimierung', 'SEO', 'Google Analytics', 'Figma', 'Canva',
+            # Office
+            'Excel', 'PowerPoint', 'Microsoft Word', 'Microsoft 365',
+            # Soft Skills
+            'Teamfähig', 'Kommunikation', 'Selbstständig', 'Eigeninitiative', 'Analytisch', 'Zuverlässig', 'Strukturiert',
+            # Sprachen
+            'Englisch', 'Französisch', 'Spanisch',
+        ]:
             skills[name] = Skill(name=name)
             db.session.add(skills[name])
           
