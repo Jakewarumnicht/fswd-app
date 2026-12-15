@@ -84,8 +84,8 @@ App laut README einrichten und virtuelle Umgebung aktivieren (`source .venv/bin/
 
 ## Design Decisions that I led
 
-- [00: Title](../design-decisions/dd-00.md)
-- [01: How to access the database - SQL or SQLAlchemy](../design-decisions/dd-01.md)
+- [03:Match-Score-Berechnung](../design-decisions/03-Match-Score-Berechnung.md)
+- [04:Einheitliches-Layout-und-Navi](../design-decisions/04-Einheitliches-Layout-und-Navi.md)
 
 ---
 
