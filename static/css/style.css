@@ -56,3 +56,20 @@ a:hover {
 #skills label {
   margin-left: 6px;
 }
+/* Login and register page: small centered column */
+.u2w-auth {
+  max-width: 480px;
+  margin: 40px auto;
+}
+
+/* Big app name above the login form */
+.u2w-title {
+  text-align: center;
+  font-weight: 700;
+  font-size: 2.5rem;
+}
+
+/* Full width button inside the login and register form */
+.u2w-auth .btn-primary {
+  width: 100%;
+}
