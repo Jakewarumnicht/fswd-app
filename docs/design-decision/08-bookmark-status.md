@@ -1,3 +1,4 @@
+
 # DD-08: Vordefinierte Statuswerte für Bookmarks
 
 ## Metadata
@@ -10,7 +11,7 @@
 
 ## Problem
 
-In der Merkliste sollen Studierende sehen können, wie weit sie bei einer gespeicherten Stelle schon sind.
+In der Merkliste sollen Studierende sehen können, wie weit sie im Bewerbungsprozess bei einem gespeicherten Unternehmen sind.
 
 Dafür musste ich entscheiden, ob man den Status frei eintippen kann oder ob feste Auswahlmöglichkeiten sinnvoller sind.
 
@@ -43,3 +44,14 @@ Ich habe die festen Statuswerte gewählt, weil für die Merkliste diese vier Zus
 - Implementation: `feature/bookmarks`
 - Die Statuswerte sind im Bookmark-Formular als Auswahlfeld umgesetzt.
 - Änderungen werden gespeichert und danach wieder in der Merkliste angezeigt.
+- Die Statusänderung und die dauerhafte Speicherung wurden erfolgreich getestet.
+
+### Git Commits
+
+- [db9b3d3](https://github.com/Jakewarumnicht/fswd-app/commit/db9b3d3) - Erstellung der Funktion zur Statusänderung.
+- [1546706](https://github.com/Jakewarumnicht/fswd-app/commit/1546706) - Implementierung der Route zur Statusänderung.
+- [374b20e](https://github.com/Jakewarumnicht/fswd-app/commit/374b20e) - Integration des Auswahlfeldes in die Merkliste.
+- [8cf70ea](https://github.com/Jakewarumnicht/fswd-app/commit/8cf70ea) - Dokumentation der Design Decision.
+- [983cca8](https://github.com/Jakewarumnicht/fswd-app/commit/983cca8) - Anpassung der Statusverwaltung an unternehmensbezogene Bookmarks.
+
+KI-Unterstützung: siehe [AI Directory](../contributors/sibel-cetinsoy.md#ai-directory).
