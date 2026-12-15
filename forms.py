@@ -1,12 +1,12 @@
 from flask_wtf import FlaskForm
 from wtforms import StringField, EmailField, PasswordField, SubmitField, SelectField, IntegerField, SelectMultipleField
-from wtforms.validators import DataRequired, EqualTo, Length, NumberRange
+from wtforms.validators import DataRequired, EqualTo, Length, NumberRange, Email
 from wtforms.widgets import ListWidget, CheckboxInput
 
 
 # Form for creating a new student account
 class RegistrationForm(FlaskForm):
-    email = EmailField('E-Mail', validators=[DataRequired()])
+    email = EmailField('E-Mail', validators=[DataRequired(), Email(message='Bitte gib eine gültige E-Mail-Adresse ein.')]) 
     name = StringField('Name', validators=[DataRequired()])
     password = PasswordField('Passwort', validators=[DataRequired(), Length(min=8)])    
     confirm_password = PasswordField('Passwort wiederholen', validators=[DataRequired(), EqualTo('password')])
