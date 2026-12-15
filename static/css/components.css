@@ -1,0 +1,11 @@
+/* Navigation, pills and company page styles, based on our UI design */
+
+/* Black skill pills with white text like "Python" or "SQL" */
+.u2w-skill-pill {
+    display: inline-block;
+    background-color: #2d2d2d;
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.85rem;
+}
