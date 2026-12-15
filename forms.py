@@ -12,7 +12,6 @@ class RegistrationForm(FlaskForm):
     confirm_password = PasswordField('Passwort wiederholen', validators=[DataRequired(), EqualTo('password')])
     study_program = SelectField('Studiengang', coerce=int, validators=[DataRequired()])
     semester = IntegerField('Fachsemester', validators=[DataRequired(), NumberRange(min=1, max=20)])
-    skills = SelectMultipleField('Skills', coerce=int, widget=ListWidget(prefix_label=False), option_widget=CheckboxInput())
     submit = SubmitField('Registrieren')
 
 
