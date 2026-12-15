@@ -65,20 +65,23 @@ App laut README einrichten und virtuelle Umgebung aktivieren (`source .venv/bin/
 
 ## Portfolio Ownership
 
-[Indicate your [Portfolio Ownership](https://hwrberlin.github.io/fswd/assessment.html#vertical-feature-and-portfolio-ownership). Usually, it will be sufficicent to just write something like: "I owned Portfolio **B** in our **4-person** team."
-
-**In addition**, supply ample proof of ownership, primarily through work diary entries, git commit traces, and other useful artifacts. Maintain a table like this.]
+I owned Portfolio **C** in our **4-person** team.
 
 | Portfolio Task | Proof |
 | :-- | :-- |
-| **Discovery Process** | |
-| Plan discovery activities | [Discovery Plan](../product-discovery/material/02-up/.todo) |
-| Maintain discovery evidence | *01.11.:* I reminded everybody to upload their discovery evidence |
-| | *05.11.:* I checked all uploads for completeness |
-**API** | |
-| Integrate API behavior | [74a6b7](https://github.com/hwrberlin/fswd/commit/74a6b7) |
-| | |
-| | |
+| **User Experience** | |
+| Einheitliche Navigation und Seitenaufbau | [6c24d21](https://github.com/Jakewarumnicht/fswd-app/commit/6c24d21), [4e187f8](https://github.com/Jakewarumnicht/fswd-app/commit/4e187f8): Gemeinsames UI-Design (`Uni2Work_UI.pdf`) als Grundlage hinterlegt |
+| | [05fe8d8](https://github.com/Jakewarumnicht/fswd-app/commit/05fe8d8), [9462146](https://github.com/Jakewarumnicht/fswd-app/commit/9462146), [e0f0d8c](https://github.com/Jakewarumnicht/fswd-app/commit/e0f0d8c), [554fa85](https://github.com/Jakewarumnicht/fswd-app/commit/554fa85), [c7b89c6](https://github.com/Jakewarumnicht/fswd-app/commit/c7b89c6): Zentrale Bootstrap-5-Sidebar in `base.html` aufgebaut ([DD-04](../design-decision/04-Einheitliches-Layout-und-Navi.md)) |
+| | [24fe3d9](https://github.com/Jakewarumnicht/fswd-app/commit/24fe3d9), [2e1824a](https://github.com/Jakewarumnicht/fswd-app/commit/2e1824a), [7b87181](https://github.com/Jakewarumnicht/fswd-app/commit/7b87181), [e44d274](https://github.com/Jakewarumnicht/fswd-app/commit/e44d274): Doppelte Sidebars und überflüssige Layout-Tags aus `dashboard.html` und `entdecken.html` entfernt, Filter-Ausrichtung korrigiert |
+| Verständlicher Hauptablauf & einheitliche Begriffe | [e2d76f9](https://github.com/Jakewarumnicht/fswd-app/commit/e2d76f9), [6de1ba0](https://github.com/Jakewarumnicht/fswd-app/commit/6de1ba0), [6bbef96](https://github.com/Jakewarumnicht/fswd-app/commit/6bbef96): Navigationslinks vereinheitlicht (*Dashboard*, *Entdecken*, *Merkliste*, *Mein Profil*) |
+| | [bcef7bc](https://github.com/Jakewarumnicht/fswd-app/commit/bcef7bc): Weiterleitung nach Start/Login in `app.py` korrigiert |
+| | *15.12.:* Kompletten Nutzerfluss (`/login` → `/dashboard` → `/entdecken` → `/bookmarks` → `/profile`) lokal getestet |
+| **Design + Code Coherence** | |
+| Einheitliche Struktur, Login-Ablauf & Abhängigkeiten | [18bd826](https://github.com/Jakewarumnicht/fswd-app/commit/18bd826), [45668e1](https://github.com/Jakewarumnicht/fswd-app/commit/45668e1): Registrierungsablauf in `app.py` bereinigt; [f0c7c95](https://github.com/Jakewarumnicht/fswd-app/commit/f0c7c95): ungenutzte Test-CSS/HTML entfernt |
+| | [f8ca722](https://github.com/Jakewarumnicht/fswd-app/commit/f8ca722), [1666e49](https://github.com/Jakewarumnicht/fswd-app/commit/1666e49), [3798d42](https://github.com/Jakewarumnicht/fswd-app/commit/3798d42), [4717736](https://github.com/Jakewarumnicht/fswd-app/commit/4717736): `requirements.txt` für einheitliche lokale Ausführung gepflegt |
+| | *15.12.:* Templates geprüft – kein eigenes JavaScript enthalten (nur Standard-Bootstrap-5-Bundle in `base.html`) |
+| **Mergen & Integration** | |
+| Branches zusammenführen & Lauffähigkeit prüfen | [621081e](https://github.com/Jakewarumnicht/fswd-app/commit/621081e) (08.11., PR #2), [8a29316](https://github.com/Jakewarumnicht/fswd-app/commit/8a29316) (23.11.), [3e53c64](https://github.com/Jakewarumnicht/fswd-app/commit/3e53c64), [dcc7735](https://github.com/Jakewarumnicht/fswd-app/commit/dcc7735) (14.12.): Branches zusammengeführt und lokal mit `flask run` geprüft |
 
 ---
 
