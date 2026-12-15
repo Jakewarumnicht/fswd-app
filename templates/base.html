@@ -8,8 +8,50 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     {% block extra_css %}{% endblock %}
   </head>
-  <body>
-    <main class="container py-4">{% block content %}{% endblock %}</main>
+  <body class="bg-light">
+    {% set show_sidebar = current_user.is_authenticated and current_user.role and current_user.role.name == 'student' %}
+
+    {% if show_sidebar %}
+      <div class="container-fluid">
+        <div class="row">
+          {# Shared sidebar using pure Bootstrap 5 #}
+          <aside class="col-12 col-md-3 col-lg-2 bg-primary-subtle border-end min-vh-100 d-flex flex-column justify-content-between p-3">
+            <div>
+              <a href="{{ url_for('dashboard') }}" class="d-block fs-4 fw-bold text-primary text-decoration-none mb-4 px-2">
+                Uni2Work
+              </a>
+
+              <nav class="nav nav-pills flex-column gap-1">
+                <a href="{{ url_for('dashboard') }}" class="nav-link {% if request.endpoint == 'dashboard' %}active{% else %}text-dark{% endif %}">
+                  Dashboard
+                </a>
+                <a href="{{ url_for('discover') }}" class="nav-link {% if request.endpoint in ['discover', 'company_detail'] %}active{% else %}text-dark{% endif %}">
+                  Entdecken
+                </a>
+                <a href="{{ url_for('bookmarks') }}" class="nav-link {% if request.endpoint == 'bookmarks' %}active{% else %}text-dark{% endif %}">
+                  Merkliste
+                </a>
+                <a href="{{ url_for('profile') }}" class="nav-link {% if request.endpoint in ['profile', 'edit_profile'] %}active{% else %}text-dark{% endif %}">
+                  Mein Profil
+                </a>
+              </nav>
+            </aside>
+
+            <main class="col-12 col-md-9 col-lg-10 p-4 p-lg-5">
+        
+          {% else %}
+          <main class="container py-4">
+          {% endif %}
+
+            {% block content %}{% endblock %}
+
+            {% if show_sidebar %}
+          </main>
+        </div>
+        {% else %}
+          </main>
+        {% endif %}
+   
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
   </body> 
 </html>

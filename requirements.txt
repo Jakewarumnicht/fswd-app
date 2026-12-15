@@ -1,5 +1,7 @@
 blinker==1.9.0
 Bootstrap-Flask==2.6.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
 click==8.5.1
 dnspython==2.9.2
 email-validator==2.4.0
@@ -14,5 +16,6 @@ MarkupSafe==3.0.4
 requests==2.34.2
 SQLAlchemy==2.1.10
 typing_extensions==4.16.0
+urllib3==2.8.0
 Werkzeug==3.1.9
 WTForms==3.3.2

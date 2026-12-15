@@ -6,7 +6,9 @@ from functools import wraps
 # Initialze the Flask web application
 app = Flask(__name__)
 
-
+@app.route("/")
+def index():
+    return redirect(url_for("dashboard"))
 
 # Basic configuration
 app.config.from_mapping(
@@ -33,7 +35,6 @@ import seed
 @login_manager.user_loader
 def load_user(user_id):
     return db.session.get(User, int(user_id))
-
 
 # Only lets users with the given role open the page otherwise shows an error
 def role_required(role_name):
@@ -154,10 +155,32 @@ def _get_current_student_skills():
         return[skill.name for skill in current_user.skills]
     return[]
 
-# Redirect root URL to /entdecken
-@app.route("/")
-def index():
-    return redirect(url_for("discover"))
+# Student dashboard: shows top matched companies right after login
+@app.route("/dashboard")
+@login_required
+@role_required("student")
+def dashboard():
+    companies = db.session.execute(db.select(Company)).scalars().all()
+    student_skills = _get_current_student_skills()
+
+    # Reuse matching.py to get matching companies sorted by score (highest first)
+    matching_companies = rank_companies(
+        companies,
+        student_skills,
+        only_matching=True,
+    )
+
+    # Show top 5 recommendations son the dashboard 
+    top_matches = matching_companies[:5]
+    total_open_jobs = sum(item["active_jobs_count"]for item in matching_companies)
+
+    return render_template(
+        "dashboard.html",
+        top_matches=top_matches,
+        total_matching_count=len(matching_companies),
+        total_open_jobs=total_open_jobs,
+        student_skills=student_skills,
+    )
 
 
 # Discovery & search page: filters companies from SQLite and ranks them by match socre

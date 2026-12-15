@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard – Uni2Work{% endblock %}
+
+{% block content %}
+
+{# =================  main content area ================= #}
+<main class="col-12 col-md-9 col-lg-10 p-4 p-lg-5">
+
+      {# header #}
+      <div class="mb-4">
+        <h1 class="h2 fw-bold mb-1">Willkommen zurück</h1>
+        <p class="text-muted mb-0">
+          Hier sind deine besten Unternehmens-Matches auf Basis deines Profils.
+        </p>
+      </div>
+
+
+{# Quick summary card (3.column Bootstrap grid) #}
+<div class="row g-3 mb-4">
+        <div class="col-12 col-md-4">
+          <div class="u2w-card p-3 shadow-sm h-100">
+            <div class="text-muted small">Passende Unternehmen</div>
+            <div class="fs-3 fw-bold text-primary">{{ total_matching_count }}</div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="u2w-card p-3 shadow-sm h-100">
+            <div class="text-muted small">Offene Werkstudentenstellen</div>
+            <div class="fs-3 fw-bold text-dark">{{ total_open_jobs }}</div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="u2w-card p-3 shadow-sm h-100">
+            <div class="text-muted small mb-1">Deine Schlagwörter</div>
+            <div class="d-flex flex-wrap gap-1">
+              {% for skill in student_skills %}
+                <span class="u2w-info-pill">{{ skill }}</span>
+              {% else %}
+                <span class="text-muted small">Keine Skills hinterlegt</span>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+
+{# Section header for recommended companies + link to full discovery search #}
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h2 class="h4 fw-bold mb-0">Empfohlene Unternehmen für dich</h2>
+        <a href="{{ url_for('discover') }}" class="btn btn-sm btn-outline-primary">
+          Alle Unternehmen entdecken &rarr;
+        </a>
+      </div>
+
+      {# Top recommended company cards #}
+      <div class="d-flex flex-column gap-3">
+        {% for item in top_matches %}
+          {% set company = item.company %}
+          {% set match = item.match %}
+
+    <article class="u2w-card p-4 shadow-sm">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <div>
+                <h3 class="h5 fw-bold mb-1">
+                  <a href="{{ url_for('company_detail', company_id=company.id) }}" class="text-dark text-decoration-none">
+                    {{ company.name }}
+                  </a>
+                </h3>
+                <div class="text-muted small">
+                  {{ company.industry or "Branche offen" }}
+                  &middot; {{ company.location or "Standort offen" }}
+                </div>
+              </div>
+
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <span class="u2w-match-pill">{{ match.score }} % Match</span>
+                <span class="u2w-info-pill">
+                  {% if item.active_jobs_count > 0 %}
+                    {{ item.active_jobs_count }} {% if item.active_jobs_count == 1 %}Stelle{% else %}Stellen{% endif %}
+                  {% else %}
+                    Initiativbewerbung
+                  {% endif %}
+                </span>
+              </div>
+            </div>
+
+        {# company description #}
+           {% if company.description %}
+              <p class="text-secondary mb-3">{{ company.description }}</p>
+            {% endif %}
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pt-3 border-top">
+              <div class="d-flex flex-wrap gap-2">
+                {% for skill in company.skills %}
+                  {% if skill.name in match.matched_skills %}
+                    <span class="u2w-info-pill">{{ skill.name }}</span>
+                  {% else %}
+                    <span class="u2w-skill-pill">{{ skill.name }}</span>
+                  {% endif %}
+                {% endfor %}
+              </div>
+
+              <a href="{{ url_for('company_detail', company_id=company.id) }}" class="btn btn-sm btn-primary px-3">
+                Details ansehen &rarr;
+              </a>
+            </div>
+          </article>
+        {% else %}
+          <div class="u2w-card p-4 text-center text-muted">
+            Aktuell gibt es noch keine direkten Profil-Matches.
+            <a href="{{ url_for('discover') }}">Alle Unternehmen durchsuchen</a>
+          </div>
+        {% endfor %}
+      </div>
+{% endblock %}    
+
+
+
+
+
