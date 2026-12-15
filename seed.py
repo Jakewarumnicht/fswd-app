@@ -70,9 +70,9 @@ def seed():
         admin_role = Role(name='admin')
         db.session.add_all([student_role, admin_role])
 
-        student = User(email='student@test.de', semester=3, role=student_role, study_program=programs['Wirtschaftsinformatik'], skills=[skills['Python'], skills['SQL']])
+        student = User(email='student@test.de', name='Max Mustermann', semester=3, role=student_role, study_program=programs['Wirtschaftsinformatik'], skills=[skills['Python'], skills['SQL']])
         student.set_password('student123')
-        admin = User(email='admin@test.de', role=admin_role)
+        admin = User(email='admin@test.de', name='Admin', role=admin_role)
         admin.set_password('admin123')
         db.session.add_all([student, admin])
 
