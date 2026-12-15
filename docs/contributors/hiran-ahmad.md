@@ -82,7 +82,8 @@ I owned Portfolio **B** in our **4-person** team.
 | Maintain the value proposition | [7bd11d2](https://github.com/Jakewarumnicht/fswd-app/commit/7bd11d2): Testfirma bewusst ohne Stelle, da laut Value Proposition auch Firmen ohne Stelle angezeigt werden |
 | | [ca8981c](https://github.com/Jakewarumnicht/fswd-app/commit/ca8981c): Schlagwörter werden automatisch aus dem Stellentext ermittelt, wie in der Value Proposition beschrieben |
 | Control project scope | [DD01](../design-decision/01-datenquelle-stellen.md): automatischer Import statt Firmenkonto, passend zur Value Proposition |
-| Maintain feedback response | |
+| Maintain feedback response | [PR #6](https://github.com/Jakewarumnicht/fswd-app/pull/6): Auf Grundlage von Jonas’ CSS-Plan und unserem gemeinsamen UI-Entwurf habe ich die Datei components.css erstellt und Stile für Schlagwort-Pillen, die Match-Pille und die Firmenseite umgesetzt. |
+| | [PR #8](https://github.com/Jakewarumnicht/fswd-app/pull/8): Entsprechend der neuen Aufgabenverteilung im Team vom 15.12. habe ich die Sidebar-Stile ergänzt und die benötigten CSS-Klassen mit Jake abgestimmt. |
 | **Data Integration** | |
 | Integrate the data model | [addec04](https://github.com/Jakewarumnicht/fswd-app/commit/addec04), [16607fe](https://github.com/Jakewarumnicht/fswd-app/commit/16607fe), [27cd100](https://github.com/Jakewarumnicht/fswd-app/commit/27cd100): Beziehungen und Spaltennamen in db.py korrigiert |
 | Coordinate data constraints | |
