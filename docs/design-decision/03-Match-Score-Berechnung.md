@@ -36,6 +36,6 @@ Wir haben uns für die **dynamische Berechnung in `matching.py`** entschieden, d
 
 ## Evidence
 
-- Implementation: `[matching.py]` (Commits: `[HASH]`, `[HASH]`)
+- Implementation: `[matching.py]`
 - Die Funktionen `calculate_match`, `rank_companies` und `rank_jobs` wurden in `matching.py` umgesetzt und in `/dashboard` sowie `/entdecken` eingebunden.
-- Lokal getestet: Nach dem Ändern der eigenen Skills unter `/profile/edit` passen si
+- Lokal getestet: Nach dem Ändern der eigenen Skills unter `/profile/edit` passen sich Match-Prozentwerte und Reihenfolge auf `/dashboard` und `/entdecken` unmittelbar an.
