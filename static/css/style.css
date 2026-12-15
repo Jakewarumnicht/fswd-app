@@ -32,3 +32,12 @@ body {
   border: 1px solid #9cc3ec;
   border-radius: 10px;
 }
+/* Links in the blue from our UI design */
+a {
+  color: #1976d2;
+}
+
+/* Darker blue when the mouse is on a link */
+a:hover {
+  color: #0d5aa7;
+}
