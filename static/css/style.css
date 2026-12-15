@@ -45,3 +45,14 @@ a:hover {
 .u2w-subtitle {
   color: #6b7280;
 }
+/* Skill checkboxes in two columns without bullet points */
+#skills {
+  list-style: none;
+  padding-left: 0;
+  columns: 2;
+}
+
+/* Small space between checkbox and text */
+#skills label {
+  margin-left: 6px;
+}
