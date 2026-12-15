@@ -46,6 +46,11 @@ def role_required(role_name):
         return wrapper
     return decorator
 
+# Shows our own page instead of the default error when access is denied
+@app.errorhandler(403)
+def forbidden(error):
+    return render_template('no_access.html'), 403
+
 # Logs the user out and sends them to the login page
 @app.route('/logout')
 @login_required
