@@ -19,3 +19,16 @@ body {
   border-color: #454545;
   color: #ffffff;
 }
+/* White card with a blue border, used for forms and lists */
+.u2w-card {
+  background-color: #ffffff;
+  border: 2px solid #9cc3ec;
+  border-radius: 16px;
+}
+
+/* Input fields and dropdowns with a blue border */
+.form-control,
+.form-select {
+  border: 1px solid #9cc3ec;
+  border-radius: 10px;
+}
