@@ -1,4 +1,4 @@
-from flask import Flask, render_template, redirect, url_for, request, abort
+from flask import Flask, render_template, redirect, url_for, request, abort, flash
 from flask_bootstrap import Bootstrap5
 from flask_login import LoginManager, login_required, logout_user, current_user, login_user
 from functools import wraps
@@ -81,6 +81,7 @@ def register():
         user.set_password(form.password.data)
         db.session.add(user)
         db.session.commit()
+        flash('Du bist jetzt registriert! Bitte melde dich an.', 'success')
         return redirect(url_for('login'))
     
     return render_template('register.html', form=form)
