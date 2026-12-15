@@ -9,3 +9,13 @@
     padding: 4px 12px;
     font-size: 0.85rem;
 }
+
+    /* Light blue match pill like "85% Match" */
+.u2w-match-pill {
+    display: inline-block;
+    background-color: #e7f1fb;
+    color: #1976d2;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-weight: 600;
+}
