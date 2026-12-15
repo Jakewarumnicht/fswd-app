@@ -10,12 +10,28 @@
     font-size: 0.85rem;
 }
 
-    /* Light blue match pill like "85% Match" */
+/* Light blue match pill like "85% Match" */
 .u2w-match-pill {
     display: inline-block;
     background-color: #e7f1fb;
     color: #1976d2;
     border-radius: 8px;
     padding: 4px 10px;
+    font-weight: 600;
+}
+
+/* Company page: small gray info pills, labels and highlighted text */
+.u2w-info-pill {
+    color: #6b7280;
+    font-size: 0.85rem;
+}
+
+.u2w-label {
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+.u2w-highlight {
+    color: #1976d2;
     font-weight: 600;
 }
