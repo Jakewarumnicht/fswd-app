@@ -84,8 +84,8 @@ App laut README einrichten und virtuelle Umgebung aktivieren (`source .venv/bin/
 
 ## Design Decisions that I led
 
-- [03:Match-Score-Berechnung](../design-decisions/03-Match-Score-Berechnung.md)
-- [04:Einheitliches-Layout-und-Navi](../design-decisions/04-Einheitliches-Layout-und-Navi.md)
+- [03-Match-Score-Berechnung.md](../design-decisions/03-Match-Score-Berechnung.md)
+- [04-Einheitliches-Layout-und-Navi.md](../design-decisions/04-Einheitliches-Layout-und-Navi.md)
 
 ---
 
