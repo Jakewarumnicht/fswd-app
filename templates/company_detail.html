@@ -8,10 +8,10 @@
     <h2 class="h5">Fakten zum Unternehmen</h2>
     <p>{{ company.description or 'Keine Beschreibung vorhanden.' }}</p>
     <p>
-      Branche: {{ company.industry or 'keine Angabe' }}<br>
-      Standort: {{ company.location or 'keine Angabe' }}<br>
-      Mitarbeitende: {{ company.size or 'keine Angabe' }}<br>
-      Gegründet: {{ company.founded_year or 'keine Angabe' }}
+      <span class="u2w-label">Branche:</span> {{ company.industry or 'keine Angabe' }}<br>
+      <span class="u2w-label">Standort:</span> {{ company.location or 'keine Angabe' }}<br>
+      <span class="u2w-label">Mitarbeitende:</span> {{ company.size or 'keine Angabe' }}<br>
+      <span class="u2w-label">Gegründet:</span> {{ company.founded_year or 'keine Angabe' }}
     </p>
     <h3 class="h6">Schlagwörter des Unternehmens</h3>
     {% for skill in company.skills %}
