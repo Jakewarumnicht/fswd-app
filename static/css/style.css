@@ -5,3 +5,17 @@ body {
   background-color: #ffffff;
   color: #0f1b2d;
 }
+/* Black buttons with white text like "Anmelden" */
+.btn-primary {
+  background-color: #2d2d2d;
+  border-color: #2d2d2d;
+  color: #ffffff;
+  border-radius: 10px;
+}
+
+/* Slightly lighter when the mouse is on the button */
+.btn-primary:hover {
+  background-color: #454545;
+  border-color: #454545;
+  color: #ffffff;
+}
