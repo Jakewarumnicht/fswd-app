@@ -13,47 +13,11 @@ Connecs to:
 {# Override the browser tab title defined in base.html #}
 {% block title %}Entdecken - Uni2Work {% endblock %}
 
-{# Override the extra_css block from base.html so this page loads entdecken.css 
-instead of sign-in.css #}
-{% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/entdecken.css') }}">
-{% endblock %}
-
 {# Everything inside this block is injected into {% block content %} in base.html #}
 {% block content %}
 {# Bootstrap fluid container + row creates the 12-column responsive page grid #}
 <div class="container-fluid">
   <div class="row">
-
-
-
-  {# ============ Left navigation sidebar ============ #}
-
-  <aside class="col-12 col-md-3 col-lg-2 u2w-sidebar d-flex flex-column justify-content-between p-3">
-      <div>
-        {# Brand logo linking back to the discover() route in app.py #}
-        <a href="{{ url_for('discover') }}" class="d-block fs-4 fw-bold text-primary text-decoration-none mb-4 px-2">
-          Uni2Work
-        </a>
-
-    {# Vertical navigation links; "Entdecken" gets the .active highlight class. #}
-    <nav class="d-flex flex-column gap-1">
-    <a href="{{ url_for('dashboard') }}" class="u2w-nav-link">Dashboard</a>
-    <a href="{{ url_for('discover') }}" class="u2w-nav-link active">Entdecken</a>
-    <a href="{{ url_for('bookmarks') }}" class="u2w-nav-link">Merkliste</a>
-    <a href="{{ url_for('profile') }}" class="u2w-nav-link">Mein Profil</a>
-    </nav>
-      </div>  
-
-    {# Demo student badge pinned to the bottom of the sidebar until login is connected #}
-      <div class="d-flex align-items-center gap-2 pt-3 mt-4 border-top border-primary-subtle px-1">
-        <div class="u2w-avatar">MM</div>
-        <div class="lh-sm">
-          <div class="fw-semibold small">Max Mustermann</div>
-          <div class="text-muted" style="font-size: 0.78rem;">HWR Berlin</div>
-        </div>
-      </div>
-    </aside>
  
  {# ============  Main content area ============ #}
 <main class="col-12 col-md-9 col-lg10 p-4 p-lg-5">
@@ -244,10 +208,6 @@ instead of sign-in.css #}
           </div>
         {% endfor %}
       </div>
-
-    </main>
-    </div>
-</div>
 {% endblock %} 
 
 
