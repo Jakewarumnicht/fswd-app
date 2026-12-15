@@ -311,11 +311,12 @@ def discover():
         if c.location
     })
 
-    sizes = sorted({
-        c.size
-        for c in all_companies
-        if c.size
-    })
+    sizes = [
+        "1-9",
+        "10-49",
+        "50-249",
+        "250-999"
+    ]
 
     work_models = [
         "Homeoffice",
