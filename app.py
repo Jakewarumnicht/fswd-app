@@ -56,6 +56,9 @@ def logout():
 # Shows the registration form, study programs  come from the database
 @app.route('/register', methods=['GET', 'POST'])
 def register():
+    # Logged-in users don't need to register again
+    if current_user.is_authenticated:
+        return redirect(url_for('index'))
     form = RegistrationForm()
     form.study_program.choices = [(p.id, p.name) for p in db.session.execute(db.select(StudyProgram)).scalars()]
 
@@ -82,6 +85,9 @@ def register():
 # Shows the login form and logs the user in if email and password are correct
 @app.route('/login', methods=['GET', 'POST'])
 def login():
+    # Logged in users don't need to log in again
+    if current_user.is_authenticated:
+        return redirect(url_for('index'))
     form = LoginForm()
 
     if form.validate_on_submit():
