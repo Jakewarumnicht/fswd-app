@@ -1,10 +1,11 @@
+
 from datetime import datetime, timezone
 import click
-from flask_sqlalchemy import SQLAlchemy   
-from flask_login import UserMixin          #Login-Funktionen für User
-from app import app   
+from flask_sqlalchemy import SQLAlchemy
+from flask_login import UserMixin
+from app import app
 from werkzeug.security import generate_password_hash, check_password_hash
- 
+
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///uni2work.sqlite'
 
 db = SQLAlchemy()
@@ -14,16 +15,16 @@ db.init_app(app)
 # StudyProgram, Skill, Company, JobPosting
 # ==========================================
 
-
-#StudyProgram Table
+# StudyProgram table
 class StudyProgram(db.Model):
-    __tabblename__ = 'study_program'
+    __tablename__ = 'study_program'
     id = db.Column(db.Integer, primary_key=True, index=True)
     name = db.Column(db.String, nullable=False)
     skills = db.relationship('Skill', secondary='study_program_skill', back_populates='study_programs')
     users = db.relationship('User', back_populates='study_program')
 
-#Skill table
+
+# Skill table
 class Skill(db.Model):
     __tablename__ = 'skill'
     id = db.Column(db.Integer, primary_key=True, index=True)
@@ -34,11 +35,11 @@ class Skill(db.Model):
     users = db.relationship('User', secondary='user_skill', back_populates='skills')
 
 
-#Company table(Automatisch importierte Unternehmensdaten)
+# Company table
 class Company(db.Model):
     __tablename__ = 'company'
     id = db.Column(db.Integer, primary_key=True, index=True)
-    name  = db.Column(db.String, nullable=False)
+    name = db.Column(db.String, nullable=False)
     description = db.Column(db.Text)
     industry = db.Column(db.String)
     location = db.Column(db.String)
@@ -64,14 +65,15 @@ class Company(db.Model):
             'skills': [skill.name for skill in self.skills],
         }
 
-#JobPosting (Automatisch von der Website geholte Werkstudentenstellen)
+
+# Job postings imported from company websites
 class JobPosting(db.Model):
     __tablename__ = 'job_posting'
     id = db.Column(db.Integer, primary_key=True, index=True)
     company_id = db.Column(db.Integer, db.ForeignKey('company.id'), nullable=False)
     title = db.Column(db.String, index=True)
     description = db.Column(db.Text)
-    work_model = db.Column(db.String) # Homeoffice, Hybrid, Vor Ort
+    work_model = db.Column(db.String)
     hours_min = db.Column(db.Integer)
     hours_max = db.Column(db.Integer)
     min_semester = db.Column(db.Integer)
@@ -95,25 +97,27 @@ class JobPosting(db.Model):
             'is_active': self.is_active,
             'skills': [skill.name for skill in self.skills],
         }
-    
+
+
 # ==========================================
 # Role, User (Authentication)
 # ==========================================
 
- # User roles (z.b. student) used for access control
+# User roles used for access control
 class Role(db.Model):
     __tablename__ = 'role'
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String, nullable=False, unique=True)
     users = db.relationship('User', back_populates='role')
 
-# Registered users of the platform, UserMixin adds the login functions
+
+# Registered users of the platform
 class User(UserMixin, db.Model):
     __tablename__ = 'user'
     id = db.Column(db.Integer, primary_key=True)
     email = db.Column(db.String, nullable=False, unique=True)
     password_hash = db.Column(db.String, nullable=False)
-    semester = db.Column(db.Integer)  # current semester of the student
+    semester = db.Column(db.Integer)
     role_id = db.Column(db.Integer, db.ForeignKey('role.id'), nullable=False)
     role = db.relationship('Role', back_populates='users')
     study_program_id = db.Column(db.Integer, db.ForeignKey('study_program.id'))
@@ -125,28 +129,37 @@ class User(UserMixin, db.Model):
         self.password_hash = generate_password_hash(password)
 
     def check_password(self, password):
-        # Compares the entered password with the saved hash (True or False)
+        # Compares the entered password with the saved hash
         return check_password_hash(self.password_hash, password)
 
-# Bookmark (Merkliste für interessante Stellen)
+
+# Bookmark table for saved companies and job postings
 class Bookmark(db.Model):
     __tablename__ = 'bookmark'
 
     id = db.Column(db.Integer, primary_key=True)
-    user_id = db.Column(db.Integer, nullable=False)
-    job_id = db.Column(db.Integer, db.ForeignKey('job_posting.id'), nullable=False)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    company_id = db.Column(db.Integer, db.ForeignKey('company.id'), nullable=False)
+    job_id = db.Column(db.Integer, db.ForeignKey('job_posting.id'), nullable=True)
     status = db.Column(db.String, default='gemerkt')
     note = db.Column(db.Text)
     created_at = db.Column(db.DateTime, default=datetime.now)
- 
+
+    # Connects the bookmark to its company
+    company = db.relationship('Company')
+
+    # Connects the bookmark to an optional job posting
+    job = db.relationship('JobPosting')
+
+
 # ==========================================
-# Join Table
+# Join Tables
 # ==========================================
 
 study_program_skill = db.Table(
     'study_program_skill',
     db.Column('study_program_id', db.Integer, db.ForeignKey('study_program.id'), primary_key=True),
-    db.Column('skill_id', db.Integer, db.ForeignKey('skill.id'), primary_key=True) 
+    db.Column('skill_id', db.Integer, db.ForeignKey('skill.id'), primary_key=True)
 )
 
 company_skill = db.Table(
@@ -161,14 +174,13 @@ job_skill = db.Table(
     db.Column('skill_id', db.Integer, db.ForeignKey('skill.id'), primary_key=True)
 )
 
-
-
-# Skills a student selected in the profile (n:m between User and Skill)
+# Skills a student selected in the profile
 user_skill = db.Table(
     'user_skill',
     db.Column('user_id', db.Integer, db.ForeignKey('user.id'), primary_key=True),
     db.Column('skill_id', db.Integer, db.ForeignKey('skill.id'), primary_key=True)
 )
+
 
 @click.command('init-db')
 def init():
@@ -176,5 +188,6 @@ def init():
         db.drop_all()
         db.create_all()
     click.echo('Database has been initialized.')
+
 
 app.cli.add_command(init)

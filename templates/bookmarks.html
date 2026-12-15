@@ -1,93 +1,133 @@
+
 {% extends "base.html" %}
 
 {% block title %}Merkliste{% endblock %}
 
 {% block content %}
 
-<h1 class="mb-4">Meine Merkliste</h1>
+<h1>Meine Merkliste</h1>
+<p class="u2w-subtitle mb-4">
+  Verwalte deine gemerkten Unternehmen und deinen Bewerbungsstatus.
+</p>
 
 {% for bookmark in bookmarks %}
 
-<div class="card mb-4">
-  <div class="card-body">
+<div class="u2w-card p-4 mb-4">
 
-    <h5 class="card-title">Stelle {{ bookmark.job_id }}</h5>
+  {# Display company information #}
+  <h5 class="fw-bold">{{ bookmark.company.name }}</h5>
 
-    <p class="card-text">
-      <strong>Status:</strong> {{ bookmark.status }}
+  <p class="u2w-subtitle">
+    {{ bookmark.company.industry or '' }}
+    |
+    {{ bookmark.company.location or '' }}
+  </p>
+
+  {# Display current job postings #}
+  <h6>Offene Werkstudentenstellen</h6>
+
+  {% for job in bookmark.company.jobs if job.is_active %}
+
+    <div class="border rounded p-3 mb-2">
+      <strong>{{ job.title }}</strong>
+
+      <p>{{ job.work_model or '' }}</p>
+
+      {% if job.apply_url %}
+        <a href="{{ job.apply_url }}" target="_blank">
+          Zur Bewerbung
+        </a>
+      {% endif %}
+    </div>
+
+  {% else %}
+
+    <p class="u2w-subtitle">
+      Aktuell keine offenen Werkstudentenstellen.
+      Eine Initiativbewerbung ist möglich.
     </p>
 
-    <form action="{{ url_for('change_status', bookmark_id=bookmark.id) }}"
-          method="POST"
-          class="mb-3">
+  {% endfor %}
 
-      <label class="form-label">Status ändern</label>
+  <a href="{{ url_for('company_detail', company_id=bookmark.company_id) }}">
+    Zum Unternehmensprofil
+  </a>
 
-      <select name="status" class="form-select mb-2">
+  <hr>
 
-        <option value="gemerkt"
-          {% if bookmark.status == 'gemerkt' %}selected{% endif %}>
-          Gemerkt
-        </option>
+  {# Update the application status #}
+  <form action="{{ url_for('change_status', bookmark_id=bookmark.id) }}"
+        method="POST"
+        class="mb-3">
 
-        <option value="beworben"
-          {% if bookmark.status == 'beworben' %}selected{% endif %}>
-          Beworben
-        </option>
+    <label class="form-label">Bewerbungsstatus</label>
 
-        <option value="interview"
-          {% if bookmark.status == 'interview' %}selected{% endif %}>
-          Interview
-        </option>
+    <select name="status" class="form-select mb-2">
 
-        <option value="abgelehnt"
-          {% if bookmark.status == 'abgelehnt' %}selected{% endif %}>
-          Abgelehnt
-        </option>
+      <option value="gemerkt"
+        {% if bookmark.status == 'gemerkt' %}selected{% endif %}>
+        Gemerkt
+      </option>
 
-      </select>
+      <option value="beworben"
+        {% if bookmark.status == 'beworben' %}selected{% endif %}>
+        Beworben
+      </option>
 
-      <button type="submit" class="btn btn-primary">
-        Status speichern
-      </button>
+      <option value="interview"
+        {% if bookmark.status == 'interview' %}selected{% endif %}>
+        Interview
+      </option>
 
-    </form>
+      <option value="abgelehnt"
+        {% if bookmark.status == 'abgelehnt' %}selected{% endif %}>
+        Abgelehnt
+      </option>
 
-    <form action="{{ url_for('change_note', bookmark_id=bookmark.id) }}"
-          method="POST"
-          class="mb-3">
+    </select>
 
-      <label class="form-label">Notiz</label>
+    <button type="submit" class="btn btn-primary">
+      Status speichern
+    </button>
 
-      <input
-        type="text"
-        name="note"
-        class="form-control mb-2"
-        value="{{ bookmark.note or '' }}"
-        placeholder="Eigene Notiz">
+  </form>
 
-      <button type="submit" class="btn btn-secondary">
-        Notiz speichern
-      </button>
+  {# Save a personal note #}
+  <form action="{{ url_for('change_note', bookmark_id=bookmark.id) }}"
+        method="POST"
+        class="mb-3">
 
-    </form>
+    <label class="form-label">Notiz</label>
 
-    <form action="{{ url_for('remove_bookmark', bookmark_id=bookmark.id) }}"
-          method="POST">
+    <input
+      type="text"
+      name="note"
+      class="form-control mb-2"
+      value="{{ bookmark.note or '' }}"
+      placeholder="Eigene Notiz">
 
-      <button type="submit" class="btn btn-outline-danger">
-        Löschen
-      </button>
+    <button type="submit" class="btn btn-primary">
+      Notiz speichern
+    </button>
 
-    </form>
+  </form>
 
-  </div>
+  {# Remove the saved bookmark #}
+  <form action="{{ url_for('remove_bookmark', bookmark_id=bookmark.id) }}"
+        method="POST">
+
+    <button type="submit" class="btn btn-primary">
+      Entfernen
+    </button>
+
+  </form>
+
 </div>
 
 {% else %}
 
-<div class="alert alert-light border">
-  Du hast noch keine Stellen gespeichert.
+<div class="u2w-card p-4">
+  Du hast noch keine Unternehmen gespeichert.
 </div>
 
 {% endfor %}
