@@ -1,3 +1,4 @@
+
 {% extends 'base.html' %}
 
 {% block content %}
@@ -31,7 +32,16 @@
           {% if job.work_model %}{{ job.work_model }} | {% endif %}
           {{ company.location }}
         </p>
+
         <a href="{{ job.apply_url }}" target="_blank">Zur Bewerbung auf der Website →</a>
+
+        {# Saves the selected job to the user's bookmarks #}
+        <form method="POST" action="{{ url_for('save_bookmark', job_id=job.id) }}" class="mt-3">
+          <button type="submit" class="btn btn-primary">
+            Stelle merken
+          </button>
+        </form>
+
       </div>
     {% else %}
       <p class="u2w-highlight">Aktuell keine Werkstudentenstelle ausgeschrieben</p>
