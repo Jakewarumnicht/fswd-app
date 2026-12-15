@@ -35,8 +35,9 @@ def import_jobs(slug, name):
             company = Company(name=name, website_url=f'https://{slug}.jobs.personio.de')
             db.session.add(company)
 
+        existing = {}
         for old_job in company.jobs:
-            db.session.delete(old_job)
+            existing[old_job.apply_url] = old_job
         company.skills.clear()
 
         skills = db.session.scalars(db.select(Skill)).all()
@@ -44,13 +45,25 @@ def import_jobs(slug, name):
         jobs = fetch_jobs(slug)
         for job in jobs:
             company.location = job['location']
-            new_job = JobPosting(title=job['title'], apply_url=job['apply_url'])
-            company.jobs.append(new_job)
+            if job['apply_url'] in existing:
+                new_job = existing[job['apply_url']]
+                new_job.title = job['title']
+                new_job.skills.clear()
+            else:
+                new_job = JobPosting(title=job['title'], apply_url=job['apply_url'])
+                company.jobs.append(new_job)
             for skill in skills:
                 if skill.name.lower() in job['text'].lower():
                     new_job.skills.append(skill)
                     if skill not in company.skills:
                         company.skills.append(skill)
+
+        feed_urls = []
+        for job in jobs:
+            feed_urls.append(job['apply_url'])
+        for url in existing:
+            if url not in feed_urls:
+                db.session.delete(existing[url])
 
         company.last_synced_at = datetime.now()
         db.session.commit()
