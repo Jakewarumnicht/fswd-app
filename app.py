@@ -7,18 +7,6 @@ from functools import wraps
 app = Flask(__name__)
 
 
-<<<<<<< app.py
-@app.route("/")
-def index():
-    return redirect(url_for("dashboard"))
-
-@app.route("/bookmarks")
-def bookmarks():
-    user_id = 1
-    bookmarks = Bookmark.query.filter_by(user_id=user_id).all()
-    return render_template("bookmarks.html", bookmarks=bookmarks)
-=======
->>>>>>> jonas.py
 
 # Basic configuration
 app.config.from_mapping(
