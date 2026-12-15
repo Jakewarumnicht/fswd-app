@@ -53,12 +53,11 @@ def logout():
     logout_user()
     return redirect(url_for('login'))
 
-# Shows the registration form, study programs and skills come from the database
+# Shows the registration form, study programs  come from the database
 @app.route('/register', methods=['GET', 'POST'])
 def register():
     form = RegistrationForm()
     form.study_program.choices = [(p.id, p.name) for p in db.session.execute(db.select(StudyProgram)).scalars()]
-    form.skills.choices = [(s.id, s.name) for s in db.session.execute(db.select(Skill)).scalars()]
 
     if form.validate_on_submit(): 
 
@@ -72,7 +71,6 @@ def register():
         student_role = db.session.execute(db.select(Role).where(Role.name == 'student')).scalar_one()
         user = User(email=form.email.data, name=form.name.data, semester=form.semester.data, study_program_id=form.study_program.data, role=student_role)
         user.set_password(form.password.data)
-        user.skills = [db.session.get(Skill, skill_id) for skill_id in form.skills.data]
         db.session.add(user)
         db.session.commit()
         return redirect(url_for('login'))
