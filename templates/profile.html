@@ -4,14 +4,27 @@
 
 {% block content %}
   <h1>Mein Profil</h1>
-  <p><strong>E-Mail:</strong> {{ current_user.email }}</p>
-  <p><strong>Studiengang:</strong> {{ current_user.study_program.name }}</p>
-  <p><strong>Fachsemester:</strong> {{ current_user.semester }}</p>
-  <p><strong>Skills:</strong>
-    {% for skill in current_user.skills %}
-      <span class="badge bg-primary">{{ skill.name }}</span>
-    {% else %}
-      Noch keine Skills ausgewählt.
-    {% endfor %}
-  </p>
+  <p class="u2w-subtitle">Deine Angaben und Schlagwörter für passende Werkstudentenstellen.</p>
+
+  <div class="u2w-card p-4">
+    <p class="text-secondary small mb-0">E-Mail</p>
+    <p>{{ current_user.email }}</p>
+
+    <p class="text-secondary small mb-0">Studiengang</p>
+    <p>{{ current_user.study_program.name }}</p>
+
+    <p class="text-secondary small mb-0">Fachsemester</p>
+    <p>{{ current_user.semester }}</p>
+
+    <p class="text-secondary small mb-1">Schlagwörter</p>
+    <p>
+      {% for skill in current_user.skills %}
+        <span class="u2w-skill-pill">{{ skill.name }}</span>
+      {% else %}
+        Noch keine Schlagwörter ausgewählt.
+      {% endfor %}
+    </p>
+
+    <a href="{{ url_for('edit_profile') }}" class="btn btn-primary">Profil bearbeiten</a>
+  </div>
 {% endblock %}
