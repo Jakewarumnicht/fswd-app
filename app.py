@@ -70,7 +70,7 @@ def register():
         
         # Creates the new student with the data from the form
         student_role = db.session.execute(db.select(Role).where(Role.name == 'student')).scalar_one()
-        user = User(email=form.email.data, semester=form.semester.data, study_program_id=form.study_program.data, role=student_role)
+        user = User(email=form.email.data, name=form.name.data, semester=form.semester.data, study_program_id=form.study_program.data, role=student_role)
         user.set_password(form.password.data)
         user.skills = [db.session.get(Skill, skill_id) for skill_id in form.skills.data]
         db.session.add(user)
