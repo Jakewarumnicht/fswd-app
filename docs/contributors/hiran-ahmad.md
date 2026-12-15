@@ -102,8 +102,6 @@ I owned Portfolio **B** in our **4-person** team.
 
 ## AI Directory
 
-## AI Directory
-
 | # | AI Tool | Purpose of Use | Affected Sections (Code + Docs) | Remarks, Procedure, Prompts |
 | :-- | :-- | :-- | :-- | :-- |
 | 01 | ChatGPT | Einrichtung der lokalen Entwicklungsumgebung | GitHub, Repository, Git-Branches, `.venv` | Erklärung der Einrichtung des Projekts auf macOS, des Klonens des Repositorys, der Erstellung eines eigenen Branches, der Verbindung mit GitHub und der Installation benötigter Python-Pakete. Sinngemäßer Prompt: „Wie klone ich das GitHub-Repository auf meinen Mac, erstelle einen eigenen Branch und richte eine virtuelle Python-Umgebung ein?“ |
