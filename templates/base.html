@@ -36,11 +36,11 @@
                 </a>
               </nav>
 
-                 <div class="border-top pt-3 px-2">
+              <div class="border-top pt-3 px-2">
                  <div class="fw-semibold">{{ current_user.name }}</div>
                  <div class="small text-secondary mb-2">{{ current_user.study_program.name }}</div>
-                <a href="{{ url_for('logout') }}" class="btn btn-outline-dark btn-sm">Abmelden</a>
-            </div>
+                 <a href="{{ url_for('logout') }}" class="btn btn-outline-dark btn-sm">Abmelden</a>
+              </div>
             
             </aside>
 
@@ -50,6 +50,12 @@
           <main class="container py-4">
           {% endif %}
 
+            {% for message in get_flashed_messages(category_filter=['success']) %}
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+              {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Schließen"></button>
+            </div>
+            {% endfor %}
             {% block content %}{% endblock %}
 
             {% if show_sidebar %}

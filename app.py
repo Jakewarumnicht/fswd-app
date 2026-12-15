@@ -139,7 +139,16 @@ def edit_profile():
         form.skills.data = [skill.id for skill in current_user.skills]
 
     return render_template('edit_profile.html', form=form)
+
        
+# Shows all registered users, only for admins
+@app.route('/admin/users')
+@login_required
+@role_required('admin')
+def admin_users():
+    users = db.session.execute(db.select(User)).scalars().all()
+    return render_template('admin_users.html', users=users)
+
 # Import echter Stellen (flask import-jobs) laden
 import importer
 
