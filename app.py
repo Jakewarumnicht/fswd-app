@@ -197,7 +197,7 @@ def dashboard():
 
     # Show top 5 recommendations son the dashboard 
     top_matches = matching_companies[:5]
-    total_open_jobs = sum(item["active_job_count"]for item in matching_companies)
+    total_open_jobs = sum(item["active_jobs_count"]for item in matching_companies)
 
     return render_template(
         "dashboard.html",
