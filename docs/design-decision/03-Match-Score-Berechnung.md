@@ -1,4 +1,4 @@
-# DD-03: Dynamische Match-Score-Berechnung statt Speicherung in der Datenbank
+# DD-03: Dynamische Match-Score-Berechnung
 
 ## Metadata
 
