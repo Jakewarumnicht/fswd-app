@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Alle Nutzer{% endblock %}
+
+{% block content %}
+  <h1>Alle Nutzer</h1>
+  <p class="text-secondary">Übersicht aller registrierten Konten.</p>
+  <table class="table table-striped bg-white">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>E-Mail</th>
+        <th>Rolle</th>
+        <th>Studiengang</th>
+        <th>Semester</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for user in users %}
+      <tr>
+        <td>{{ user.name }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.role.name }}</td>
+        <td>{{ user.study_program.name if user.study_program else '–' }}</td>
+        <td>{{ user.semester or '–' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
