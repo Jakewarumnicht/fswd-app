@@ -10,7 +10,7 @@
 
 ### Personal goals
 
-Mein Ziel ist es, gemeinsam im Team unsere Projektidee technisch umzusetzen und dabei praktische Erfahrungen zu sammeln. Ich möchte den gesamten Prozess von der ersten Idee über die Planung bis hin zur fertigen Anwendung miterleben und besser verstehen, welche Schritte dafür notwenig sind. Dabei möchte ich lernen, wie man mit Herausforderungen umgeht, gemeinsam Lösungen findet und die Zusammenarbeit im Team organisiert. Am Ende möchte ich die Erfahrungen aus dem Projekt mitnehmen und ein besseres Verständnis dafür haben, wie die Entwicklung eines Softwareprojekts in der Praxis läuft.
+Mein Ziel ist es, gemeinsam im Team unsere Projektidee technisch umzusetzen und dabei praktische Erfahrungen zu sammeln. Ich möchte den gesamten Prozess von der ersten Idee über die Planung bis hin zur fertigen Anwendung miterleben und besser verstehen, welche Schritte dafür notwendig sind. Dabei möchte ich lernen, wie man mit Herausforderungen umgeht, gemeinsam Lösungen findet und die Zusammenarbeit im Team organisiert. Am Ende möchte ich die Erfahrungen aus dem Projekt mitnehmen und ein besseres Verständnis dafür haben, wie die Entwicklung eines Softwareprojekts in der Praxis läuft.
 
 ---
 
@@ -36,7 +36,7 @@ Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-
 
 ## Vertical Feature Ownership
 
-Ich habe mich um den Bereich Unternehmen und Stellen von Uni2Work gekümmert. Ich habe, damit die App mit echten Angeboten arbeitet und nicht nur mit Testdaten, einen Import gebaut mit dem Befehl flask import-jobs. Damit werden nämlich Stellen eines Unternehmens aus seinem öffentlichen Personiokarriereportal geladen. Es werden nur Werki Stellen übernommen. Bei einem erneuten Import werden die alten Stellen ersetzt, das hat die Funktion das nichts doppelt vorkommt. Aus den Stellentexten erkennt die App automatisch Schlagwörter wie Python oder SQL und speichert sie bei der Stelle und beim Unternehmen. Das ist wichtig, weil darauf das Matching mit den Studierenden aufbaut. Jedes Unternehmen hat eine eigene Profilseite mit Fakten, Schlagwörtern, offenen Stellen mit Link zur Bewerbung und Kontaktdaten. Zusätzlich gibt es eine REST-API, die Unternehmen und Stellen als JSON ausgibt. Die Stellen lassen sich dort nach Arbeitsmodell und Standort filtern.
+Ich habe mich um den Bereich Unternehmen und Stellen von Uni2Work gekümmert. Damit die App mit echten Angeboten arbeitet und nicht nur mit Testdaten, habe ich mit dem Befehl `flask import-jobs` einen Import gebaut. Damit werden Stellen eines Unternehmens aus seinem öffentlichen Personio-Karriereportal geladen. Es werden nur Werkstudentenstellen übernommen. Bei einem erneuten Import werden vorhandene Stellen aktualisiert statt ersetzt, sodass keine doppelten Einträge entstehen. Dadurch bleiben die IDs der weiterhin angebotenen Stellen gleich, und diese Stellen bleiben auch in der Merkliste erhalten (siehe [DD02](../design-decision/02-erneuter-import.md)). Aus den Stellentexten erkennt die App automatisch Schlagwörter wie Python oder SQL und speichert sie bei der Stelle und beim Unternehmen. Das ist wichtig, weil darauf das Matching mit den Studierenden aufbaut. Jedes Unternehmen hat eine eigene Profilseite mit Fakten, Schlagwörtern, offenen Stellen mit Link zur Bewerbung und Kontaktdaten. Zusätzlich gibt es eine REST-API, die Unternehmen und Stellen als JSON ausgibt. Die Stellen lassen sich dort nach Arbeitsmodell und Standort filtern.
 
 ### Walkthrough
 
@@ -174,7 +174,7 @@ I owned Portfolio **B** in our **4-person** team.
 | | [ca8981c](https://github.com/Jakewarumnicht/fswd-app/commit/ca8981c): Schlagwörter werden automatisch aus dem Stellentext ermittelt, wie in der Value Proposition beschrieben |
 | Control project scope | [DD01](../design-decision/01-datenquelle-stellen.md): Automatischer Import statt Firmenkonto, passend zur Value Proposition |
 | Maintain feedback response | [PR #6](https://github.com/Jakewarumnicht/fswd-app/pull/6): Auf Grundlage von Jonas' CSS-Plan und unserem gemeinsamen UI-Entwurf habe ich die Datei `components.css` erstellt und Stile für Schlagwort-Pillen, die Match-Pille und die Firmenseite umgesetzt. |
-| | [PR #8](https://github.com/Jakewarumnicht/fswd-app/pull/8): Entsprechend der neuen Aufgabenverteilung im Team vom 15.12. habe ich die Sidebar gestaltet und an unseren gemeinsamen UI-Entwurf angepasst. |
+| | [PR #8](https://github.com/Jakewarumnicht/fswd-app/pull/8): Entsprechend der neuen Aufgabenverteilung im Team vom 15.12. habe ich die Sidebar-Stile ergänzt und die benötigten CSS-Klassen mit Jake abgestimmt. |
 | | [PR #9](https://github.com/Jakewarumnicht/fswd-app/pull/9): Die Firmenseite habe ich auf die gemeinsamen CSS-Klassen umgestellt, damit die Gestaltung innerhalb der Anwendung einheitlich ist. |
 | **Data Integration** | |
 | Integrate the data model | [addec04](https://github.com/Jakewarumnicht/fswd-app/commit/addec04), [16607fe](https://github.com/Jakewarumnicht/fswd-app/commit/16607fe), [27cd100](https://github.com/Jakewarumnicht/fswd-app/commit/27cd100): Beziehungen und Spaltennamen in `db.py` korrigiert |
